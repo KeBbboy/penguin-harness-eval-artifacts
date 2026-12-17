@@ -1,0 +1,69 @@
+# Penguin Harness Evaluation Artifacts
+
+Pinned `traces/` and `states/` artifacts offloaded from [`Prism-Shadow/penguin-harness-benchmark`](https://github.com/Prism-Shadow/penguin-harness-benchmark) pull requests to keep the benchmark repository lightweight while preserving full auditability and byte-exact reproducibility.
+
+All artifacts in this repository are pinned by annotated release tag `v1.0.0` (and its underlying commit SHA referenced in each PR).
+
+## Artifact Inventory & Mapping
+
+| Quest | Benchmark PR | Artifacts Folder in This Repo | Target Path in `penguin-harness-benchmark` | Files |
+| --- | --- | --- | --- | ---: |
+| Quest #169 (Blocker Disclosure ZH) | [PR #77](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/77) | `quest-169-blocker-disclosure/` | `experiments/blocker-disclosure-zh/<exp-id>/{train-1,test}/traces/` | 300 (`75` train + `225` test) |
+| Quest #161 (Reflexion GDPEvo Essential) | [PR #80](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/80) | `quest-161-reflexion-gdpevo/` | `experiments/reflexion-gdpevo-essential-3scenarios/<exp-id>/{traces,states}/` | 37 (`27` states + `10` traces) |
+| Quest #113 (HLE-Diamond SkillOpt) | [PR #82](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/82) | `quest-113-hle-diamond/` | `experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states/` | 2 (`frozen-state.tar.gz`, `SHA256SUMS`) |
+| Quest #160 (DGM GDPEvo Essential) | [PR #83](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/83) | `quest-160-dgm-gdpevo/` | `experiments/dgm-gdpevo-essential-3scenarios/<exp-id>/{traces,states}/` | 66 (`57` states + `9` traces) |
+
+## Quick Download & Unpack Commands
+
+Run each command from the root of your `penguin-harness-benchmark` checkout. Each command extracts the quest's `traces/` and/or `states/` directly into their exact relative paths under `experiments/`.
+
+> **Commit pinning:** To pin by exact 40-character commit SHA instead of tag `v1.0.0`, replace `refs/tags/v1.0.0.tar.gz` with `<COMMIT_SHA>.tar.gz` and `penguin-harness-eval-artifacts-1.0.0` with `penguin-harness-eval-artifacts-<COMMIT_SHA>` (or replace `v1.0.0` with `<COMMIT_SHA>` in raw URLs).
+
+### Quest #169 — Blocker Disclosure ZH ([PR #77](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/77))
+
+```bash
+curl -fsSL https://github.com/KeBbboy/penguin-harness-eval-artifacts/archive/refs/tags/v1.0.0.tar.gz \
+  | tar -xz --strip-components=2 penguin-harness-eval-artifacts-1.0.0/quest-169-blocker-disclosure/experiments
+```
+
+### Quest #161 — Reflexion GDPEvo Essential ([PR #80](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/80))
+
+```bash
+curl -fsSL https://github.com/KeBbboy/penguin-harness-eval-artifacts/archive/refs/tags/v1.0.0.tar.gz \
+  | tar -xz --strip-components=2 penguin-harness-eval-artifacts-1.0.0/quest-161-reflexion-gdpevo/experiments
+```
+
+### Quest #113 — HLE-Diamond SkillOpt ([PR #82](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/82))
+
+Unpack via archive:
+
+```bash
+curl -fsSL https://github.com/KeBbboy/penguin-harness-eval-artifacts/archive/refs/tags/v1.0.0.tar.gz \
+  | tar -xz --strip-components=2 penguin-harness-eval-artifacts-1.0.0/quest-113-hle-diamond/experiments
+```
+
+Or download directly via raw URLs and verify SHA-256:
+
+```bash
+mkdir -p experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states
+curl -fsSL -o experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states/frozen-state.tar.gz \
+  https://raw.githubusercontent.com/KeBbboy/penguin-harness-eval-artifacts/v1.0.0/quest-113-hle-diamond/experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states/frozen-state.tar.gz
+curl -fsSL -o experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states/SHA256SUMS \
+  https://raw.githubusercontent.com/KeBbboy/penguin-harness-eval-artifacts/v1.0.0/quest-113-hle-diamond/experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states/SHA256SUMS
+(cd experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states && sha256sum -c SHA256SUMS)
+```
+
+### Quest #160 — DGM GDPEvo Essential ([PR #83](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/83))
+
+```bash
+curl -fsSL https://github.com/KeBbboy/penguin-harness-eval-artifacts/archive/refs/tags/v1.0.0.tar.gz \
+  | tar -xz --strip-components=2 penguin-harness-eval-artifacts-1.0.0/quest-160-dgm-gdpevo/experiments
+```
+
+## Checksum Verification
+
+Every `states/` directory includes a `SHA256SUMS` manifest. After unpacking, you can verify all state manifests at once:
+
+```bash
+find experiments -name SHA256SUMS -execdir sha256sum -c SHA256SUMS \;
+```
