@@ -2,14 +2,17 @@
 
 Pinned `traces/` and `states/` artifacts offloaded from [`Prism-Shadow/penguin-harness-benchmark`](https://github.com/Prism-Shadow/penguin-harness-benchmark) pull requests to keep the benchmark repository lightweight while preserving full auditability and byte-exact reproducibility.
 
-All artifacts in this repository are pinned by annotated release tag `v1.0.0` (and its underlying commit SHA referenced in each PR).
+All artifacts in this repository are pinned by annotated release tags (and their underlying commit SHAs referenced in each PR):
+
+- `v1.0.0`: initial artifacts for Quests #169, #161, #113, and #160.
+- `v1.1.0`: updates **only** Quest #161. It replaces the `service-ticket-resolution` evolved `states/` and `traces/` with the strict cumulative `K=3` re-run and adds `quest-161-reflexion-gdpevo/supplementary/financial-control-round3-fixed-v3-verification/` (the judge-free `train_005` task and the fixed-`v3` state behind the `financial-control` Round 3 re-verification). All other folders are byte-identical to `v1.0.0`, and `v1.0.0` is unchanged.
 
 ## Artifact Inventory & Mapping
 
 | Quest | Benchmark PR | Artifacts Folder in This Repo | Target Path in `penguin-harness-benchmark` | Files |
 | --- | --- | --- | --- | ---: |
 | Quest #169 (Blocker Disclosure ZH) | [PR #77](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/77) | `quest-169-blocker-disclosure/` | `experiments/blocker-disclosure-zh/<exp-id>/{train-1,test}/traces/` | 300 (`75` train + `225` test) |
-| Quest #161 (Reflexion GDPEvo Essential) | [PR #80](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/80) | `quest-161-reflexion-gdpevo/` | `experiments/reflexion-gdpevo-essential-3scenarios/<exp-id>/{traces,states}/` | 37 (`27` states + `10` traces) |
+| Quest #161 (Reflexion GDPEvo Essential) | [PR #80](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/80) | `quest-161-reflexion-gdpevo/` (use `v1.1.0`) | `experiments/reflexion-gdpevo-essential-3scenarios/<exp-id>/{traces,states}/` (+ `supplementary/`, not unpacked into the benchmark repo) | 87 (`27` states + `10` traces + `50` supplementary) |
 | Quest #113 (HLE-Diamond SkillOpt) | [PR #82](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/82) | `quest-113-hle-diamond/` | `experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/states/` | 2 (`frozen-state.tar.gz`, `SHA256SUMS`) |
 | Quest #160 (DGM GDPEvo Essential) | [PR #83](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/83) | `quest-160-dgm-gdpevo/` | `experiments/dgm-gdpevo-essential-3scenarios/<exp-id>/{traces,states}/` | 66 (`57` states + `9` traces) |
 
@@ -29,8 +32,8 @@ curl -fsSL https://github.com/KeBbboy/penguin-harness-eval-artifacts/archive/ref
 ### Quest #161 — Reflexion GDPEvo Essential ([PR #80](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/80))
 
 ```bash
-curl -fsSL https://github.com/KeBbboy/penguin-harness-eval-artifacts/archive/refs/tags/v1.0.0.tar.gz \
-  | tar -xz --strip-components=2 penguin-harness-eval-artifacts-1.0.0/quest-161-reflexion-gdpevo/experiments
+curl -fsSL https://github.com/KeBbboy/penguin-harness-eval-artifacts/archive/refs/tags/v1.1.0.tar.gz \
+  | tar -xz --strip-components=2 penguin-harness-eval-artifacts-1.1.0/quest-161-reflexion-gdpevo/experiments
 ```
 
 ### Quest #113 — HLE-Diamond SkillOpt ([PR #82](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/82))
