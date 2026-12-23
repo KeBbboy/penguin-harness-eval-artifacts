@@ -1,0 +1,81 @@
+{
+  "sanitization_note": "Loading-related excerpt only; question text, user/assistant messages, answers, verifier outputs, credentials, and host paths are omitted.",
+  "arm": "evolved",
+  "split": "hle-diamond-reasoning-50-test",
+  "attempt": 1,
+  "task_id": "CASE-HLE-66f19a7b768aced3a5e2ba8a",
+  "trial_name": "HLE-66f19a7b768aced3a5e2ba8a__kxBQEr8",
+  "session_id": "session-2026-12-15-07-30-11-9c9fb834",
+  "session_meta_timestamp": "2026-12-15T07:30:11.738Z",
+  "trace_line_session_meta": 1,
+  "agent_state_loading": {
+    "result_metadata_agent_state": "custom",
+    "agent_state_tar_passed": true,
+    "agent_state_tar_basename": "frozen-state.tar.gz",
+    "agent_state_tar_sha256": "19dfc9759b652c1924e66c0645283e180048766d2f1a7d15ed6be69313ec1a79",
+    "penguin_agent_state_txt_present": true,
+    "penguin_agent_state_txt_entries": [
+      "./AGENTS.md",
+      "./skills/hle-reasoning/SKILL.md"
+    ]
+  },
+  "system_prompt_loading_evidence": {
+    "developer_instructions_excerpt": [
+      "L66: Custom instructions from the developer-editable AGENTS.md.",
+      "L67: ",
+      "L68: ",
+      "L69: [/developer_instructions]",
+      "L70: ",
+      "L71: # Vault",
+      "L72: The vault holds this agent's per-agent secrets (agent_state/.vault.toml). Each entry is injected into your shell subprocesses as an environment variable — values never appear in your context. Use the variable names below in commands when a task needs them.",
+      "L73: "
+    ],
+    "archive_agents_md_instruction_found_in_system_prompt": false,
+    "skills_section_start_line": 74,
+    "skills_listed_count": 34,
+    "skills_listed": [
+      "a2ui",
+      "agent-evaluation",
+      "agent-initialization",
+      "agent-optimization",
+      "agent-porting",
+      "benchmark-design",
+      "bento-slides",
+      "browser-automation",
+      "company-ceo",
+      "company-employee",
+      "company-finance",
+      "company-hr",
+      "company-mirror",
+      "company-research",
+      "company-setup",
+      "computer-use",
+      "data-analysis",
+      "firecrawl",
+      "hle-reasoning",
+      "llamafactory",
+      "multimodal-tools",
+      "ollama",
+      "penguin-config",
+      "penguin-orchestration",
+      "penguin-plugin",
+      "penguin-sdk",
+      "plugin-porting",
+      "skill-porting",
+      "software-engineering",
+      "storage",
+      "trace-lookup",
+      "unified-llm-api",
+      "vllm",
+      "web-design"
+    ],
+    "hle_reasoning_skill_listed": true,
+    "hle_reasoning_skill_entry": {
+      "line_in_system_prompt": 94,
+      "verbatim_entry": "- `hle-reasoning` — Disciplined scientific reasoning, verification, and answer formatting for HLE-Diamond."
+    }
+  },
+  "skill_md_read_events_in_trial": [],
+  "evolved_arm_all_75_test_trials_skill_md_read_count": 0,
+  "evidence_boundary": "Logs establish custom state unpacking (./AGENTS.md and ./skills/hle-reasoning/SKILL.md) and that session_meta.system_prompt lists the `hle-reasoning` skill. The archive AGENTS.md reading instruction does not appear in session_meta.system_prompt, and 0/75 Evolved Test traces contain a tool call reading SKILL.md."
+}

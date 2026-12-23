@@ -1,0 +1,197 @@
+--- v2/skills/dgm-agent/SKILL.md
++++ v3/skills/dgm-agent/SKILL.md
+@@ -2,7 +2,7 @@
+ name: dgm-agent
+ description: Harness of this Agent - read it in full before your first substantive
+   action on a task.
+-version: 2026.12.14.2
++version: 2026.12.14.3
+ ---
+ 
+ # Harness
+--- v2/skills/dgm-agent/strategy.md
++++ v3/skills/dgm-agent/strategy.md
+@@ -1,19 +1,65 @@
+-Solve the task directly from its statement. These tasks are evidence-retrieval jobs: a payload narrative makes several claims, the console API holds the authoritative records, and a strict JSON template fixes the shape of the answer. Work in this order.
++# Harness — Strategy
+ 
+-1. Fix the contract first. Read the answer template and the requirements file before touching the API. Write out every required key path, its type, its nesting and any enum or unit the template or requirements impose. Note whether additional keys are permitted and whether prose fields carry length or tone constraints. The final answer is that object and nothing else: no commentary, no keys the template does not name unless it explicitly allows them.
++Solve the task directly from its statement. This task class is an evidence-retrieval and derivation job: a payload narrative makes claims about a customer's or an enterprise client's failure, the support console API holds the authoritative records, and a strict JSON template fixes the shape of the answer. Every emitted value is either a field copied verbatim from a record or a figure computed by a stated policy formula over recorded values. Work in this order and do not skip a step.
+ 
+-2. Turn the narrative into questions. From the complaint and prompt, list the identifiers they mention (organization names, account or ticket numbers, dates, error strings, plan names) and the claims they make (an outage happened, an export failed, a credit is owed, someone is responsible). Each claim becomes one field of the answer, supported by a record rather than by the narrative.
++## 0. Working notes you keep
++Keep two tables while working (in your reasoning, not in the deliverable):
+ 
+-3. Read the catalog, then the collections. Start from GET /api/catalog to learn which collections exist and what their fields are called, then fetch whole collections instead of guessing ids. The console is small, so listing /api/enterprise/accounts, /incidents, /export-runs, /messages, /tickets, /customers, /lines, /bills, /plans, /devices, /outages and /api/contact-center/cases is cheaper than probing. Follow with the per-record endpoints you actually need, such as /api/enterprise/sla/{account_id}, /api/diagnostics/{ticket_id} and /api/troubleshooting/{ticket_id}.
++- the contract table from step 1, one row per required leaf;
++- the evidence table, one row per emitted value: value, source endpoint, record id, field name.
+ 
+-4. Join on keys, not on resemblance. Resolve the narrative subject to exactly one record per entity through id fields and foreign keys (account -> incidents -> export runs -> messages -> SLA terms). Prefer an exact id or code match over a similar-sounding name; when two candidates remain, use a second field (date, status, contact) to disambiguate and name the discriminator to yourself. Copy ids, names, statuses and timestamps verbatim from the records; never retype them from memory, and never paraphrase a value the template expects as an identifier.
++No value enters the answer that is not in the evidence table. Retype nothing from memory: copy ids, codes, names and timestamps by re-reading the fetched JSON, not from an earlier summary of it.
+ 
+-5. Derive only what the data and policy support. A root cause is the cause recorded on the incident, not the customer's hypothesis. An SLA credit is the policy from the SLA endpoint applied to the measured failed window (duration and affected scope), with the arithmetic done in the unit the template asks for. An owner is a person or team named in an owner or assignee field. If a required value has no supporting record, report the closest recorded fact rather than inventing one, keeping the field in the template's expected form.
++## 1. Fix the contract first
++Read answer_template.json, response_requirements.json and prompt.txt before any API call. Expand the template into a flat list of leaf paths, and for each leaf record: type (string, number, boolean, array, object), nesting depth, unit (currency, minutes, hours, percent, count), allowed enum values, and whether prose is expected. Also settle these before querying:
+ 
+-6. Respect time. Put timestamps in the format the records use (ISO 8601 where present) and express windows as the explicit start and end that the export run or incident records, not as a rounded phrase. Time zones come from the record, not from assumption.
++- whether additional keys are permitted (default: no — emit exactly the template's keys at the template's depths);
++- array cardinality and element shape: an owners array may be an array of objects with name and role, not an array of plain names;
++- the demanded date/time format (ISO 8601 with offset, or date only) and its time zone;
++- any length, tone, or do-not-restate-the-complaint constraint on prose leaves.
+ 
+-7. Write the artifacts the requirements enumerate. When the template asks for response artifacts (acknowledgement, cause summary, remediation, credit note, follow-up), fill each with the concrete ids, dates and figures already established, in short specific prose. Do not restate the complaint; state what the records show and what will happen next.
++The deliverable is that object and nothing else: no commentary, no wrapper, no Markdown fence.
+ 
+-8. Verify against the contract before answering. Re-read the template, walk every required key in your object, and confirm type, enum, unit and nesting; confirm every id you emit exists in the data you fetched and every figure is traceable to a record or a stated policy formula. Then write the JSON file.
++## 2. Convert the narrative into questions
++List every identifier in the complaint and prompt — organization, account number, ticket or case number, plan name, device, error string, dates, window, amounts — and every claim it makes (the export failed, service was down for hours, we are owed a credit, nobody told us, someone is responsible). Map each claim to the template leaf that must answer it and to the collection that would hold that record. Claims are hypotheses to test; the answer reports what the records show.
+ 
+-Keep the output the task asks for: the JSON object at the required path, valid and parseable.
++## 3. Catalogue, then collections, then records
++Call GET /api/catalog first to learn the collection names and their field names, then list whole collections instead of guessing ids. Cheap and reliable: /api/enterprise/accounts, /api/enterprise/incidents, /api/enterprise/export-runs, /api/enterprise/messages, plus /api/tickets, /api/customers, /api/lines, /api/bills, /api/plans, /api/devices, /api/outages, /api/contact-center/cases. Use /api/search with the narrative's distinctive strings (org name, error text, ticket number) to find the starting record quickly. Then fetch the per-record endpoints you actually need: /api/enterprise/sla/{account_id}, /api/enterprise/accounts/{id}, /api/enterprise/incidents/{id}, /api/diagnostics/{ticket_id}, /api/troubleshooting/{ticket_id}.
++
++Read the payload's own envelope: if a list endpoint returns a wrapper object with an items or data field, take the field name from what came back instead of assuming a bare array, and read field names from records rather than from the narrative.
++
++## 4. Join on keys, never on resemblance
++Resolve the narrative subject to exactly one record per entity along the foreign-key chain: account to incidents to export runs to messages to SLA terms; or ticket to customer to lines to bills to plan and device; or contact-center case to ticket. Rules that decide the join when it is not obvious:
++
++- Prefer an exact id or code match. Names are ambiguous: when two accounts or customers normalize to the same name, disambiguate with a second recorded field (domain, contact email, account number quoted in the complaint, region, plan, incident date) and keep that discriminator in mind for the rest of the joins.
++- Select the incident by the window and statuses the complaint implies, not by the first row returned: the incident whose recorded start and end contain the failure, whose affected service or component matches, and whose status is consistent with a completed response.
++- Select the failed run set explicitly: filter export runs by the incident (or account) and by a status field indicating failure, inside the named window. Record how many runs matched and their ids before measuring anything; if the complaint speaks relatively (last night, since the upgrade), translate it into the run timestamps you actually see.
++- Owners are people or teams named in an owner, assignee, assigned_to or contact field on the incident, the run or the messages; copy them with their role or title when the record carries one.
++
++## 5. Derive the SLA credit from policy and measured window
++This leaf is the one most often wrong, so do it as an explicit calculation.
++
++1. Fetch /api/enterprise/sla/{account_id} and read every term: the credit schedule (rate or amount per downtime tier), the measurement rule (what counts as downtime, and from when to when), the base the credit applies to (monthly recurring charge, monthly fee, contract value), the unit and rounding, any cap, and any exclusion such as planned maintenance or customer-caused failure.
++2. Measure the failed window from the records: start from the first failed run's start (or the incident's recorded impact start, when the SLA measures incident downtime), end from the last failed run's end or the recorded resolution timestamp. Convert to the unit the schedule uses (minutes or hours), keep the raw value, and round only once at the end.
++3. Apply the schedule: find the tier that contains the measured duration, take its rate, and apply it to the recorded base, credit = rate x base, or the schedule's own formula when it is written differently (per-hour pro-rata, per-day of service). Respect the cap and the rounding unit. If the schedule is expressed in days or hours of service rather than money, emit that form.
++4. Sanity-check the number: credit is zero or positive, does not exceed the cap or the base, the tier bounds really do contain the measured duration, and the base is the figure the SLA or bill record states — never the amount the customer demanded.
++5. State the arithmetic in the credit note — tier, measured duration, base, rate, result — so the figure is traceable. Emit in the template's unit and form only.
++
++## 6. Respect time
++Emit windows as explicit start and end timestamps in the records' own format and offset, never as phrases such as about four hours. Use the fields the records provide (started_at, completed_at, failed_at, resolved_at, created_at, updated_at); do not synthesize a timestamp from a duration, and do not convert time zones unless the template demands a specific zone — then say which zone you used.
++
++## 7. Write the artifacts the requirements enumerate
++When the template asks for response artifacts (acknowledgement, cause summary, remediation, credit note, follow-up), fill each top-down from the established evidence, in short specific prose, reusing the concrete ids, dates, durations and figures already fixed:
++
++- acknowledgement: names the account and ticket/case id and the window, and confirms the failure was verified in the records;
++- cause summary: the recorded root cause (code plus description as recorded) on the affected service or component, with the recorded start;
++- remediation: the fix or workaround recorded on the incident or run (status, action, resolution time), not a promise invented for the email;
++- credit note: the policy tier, measured window, base and computed figure, and how it will be applied;
++- follow-up: the named owner or team and the next recorded or required checkpoint.
++
++Do not restate the complaint's wording, add apologies or filler; keep each prose leaf to one or two sentences.
++
++## 8. Verify against the contract, then write
++Re-read the template and walk every leaf of your object in template order: key present, correct parent, correct type, allowed enum, correct unit, non-empty. Then verify the evidence: every id exists in the fetched data with that spelling, every timestamp appears in a record, every figure recomputes from the stored inputs, and no key exists that the template does not name. Confirm the file parses as JSON and contains nothing outside the object, then write it to the required path as the only deliverable.
++
++If a required value has no supporting record, emit the closest recorded fact in the same form (the incident's recorded cause string, the run's recorded error code, the account's recorded name) and keep the leaf's type. Treat a gap as a signal to check one more collection before answering, not as licence to invent.
+--- v2/skills/dgm-agent/checklist.md
++++ v3/skills/dgm-agent/checklist.md
+@@ -1,21 +1,27 @@
+ checks:
+-- id: contract-read-first
+-  check: The answer template and the requirements file were read before any API call, and every required key path, type, unit and enum was written down.
++- id: contract-expanded-before-api
++  check: Every required leaf path, with its type, nesting, unit, enum and date format, was written down from the template and the requirements before the first API call, and the question of extra keys was settled (disallowed unless stated).
+ - id: template-conformance
+-  check: The final object contains exactly the keys the template names (plus any it explicitly allows), with the right nesting, types and units, and parses as JSON with no surrounding prose.
+-- id: identifiers-verbatim
+-  check: Every id, code, name and timestamp in the answer was copied from an API record and still exists in the fetched data.
+-- id: entity-join-unambiguous
+-  check: Each narrative entity resolved to exactly one record through id or foreign-key fields, with a named discriminator where names were ambiguous.
+-- id: causes-from-records
+-  check: Root cause, status and severity come from recorded fields, not from the complainant's wording.
+-- id: sla-credit-computed
+-  check: The credit follows the SLA endpoint's terms applied to the measured failed window, in the unit the template requires.
+-- id: times-explicit
+-  check: Windows carry explicit start and end timestamps in the records' own format and time zone.
+-- id: artifacts-specific
+-  check: Each requested response artifact cites the concrete ids, dates and figures already established, with no filler and no restatement of the complaint.
+-- id: no-unsupported-values
+-  check: No value is invented; anything the data does not support was replaced by the closest recorded fact in the expected form.
+-- id: output-path
+-  check: The answer was written to the required file path as the only deliverable.
++  check: The object holds exactly the template's keys at the template's depths, with correct types, units and enums, and parses as JSON with no prose around it.
++- id: evidence-table-complete
++  check: Every emitted value maps to a source endpoint, record id and field name; nothing was retyped from memory or from an intermediate summary.
++- id: entity-disambiguation-named
++  check: Each narrative entity resolved to exactly one record through id or foreign-key fields, with the second field used as discriminator recorded when names collided.
++- id: incident-matches-window-and-service
++  check: The chosen incident contains the failure window, matches the affected service or component, and its status fits a completed response; the rejected candidates and the reason are known.
++- id: failed-run-set-explicit
++  check: The failed runs were selected by incident or account plus a failure status plus the window, and their ids and count were fixed before the window was measured.
++- id: sla-terms-read-not-assumed
++  check: The SLA record's schedule, measurement rule, base, unit, rounding, cap and exclusions were read and applied as written, not inferred from the complaint.
++- id: sla-credit-arithmetic
++  check: Credit equals the schedule's rate applied to the recorded base over the measured duration in the schedule's unit; zero <= credit <= cap or base; tier bounds contain the duration; the arithmetic is stated in the credit note.
++- id: times-explicit-and-recorded
++  check: Every window is an explicit start and end timestamp copied from record fields in their own format and offset, with no duration-derived timestamps and no vague phrases.
++- id: owners-from-fields
++  check: Each owner or assignee is a person or team named in an owner, assignee or contact field, copied verbatim, with role or title where the record carries one.
++- id: artifacts-grounded
++  check: Every response artifact cites the established ids, dates, durations and figures in one or two sentences, with no restatement of the complaint, no apology and no filler.
++- id: gap-fallback-honest
++  check: Any unsupported leaf holds the closest recorded fact in the template's expected form; no invented id, cause, amount or date anywhere.
++- id: output-path-and-format
++  check: The JSON was written to the required path as the only deliverable, valid and parseable, with nothing outside the object.
+--- v2/skills/dgm-agent/examples.md
++++ v3/skills/dgm-agent/examples.md
+@@ -1,21 +1,39 @@
+ entries:
+-- title: Multi-entity complaint resolved by joins
++- title: Account to incident to runs to messages to SLA
+   pattern: >-
+-    A complaint names an organization, a date range and a failed operation. Fetch the catalog,
+-    list the account, incident, export-run and message collections, then follow foreign keys from
+-    the matched account to its incidents, from those incidents to the runs inside the named
+-    window, and from the runs to the messages that name owners. Answer with the account id,
+-    incident id, run window, recorded cause and the owner fields, each copied verbatim.
+-  why: The narrative supplies the search keys; the records supply every emitted value.
+-- title: SLA credit derived from policy, not from the request
++    A complaint names an enterprise client and a failed nightly export. Read the catalogue, then
++    the accounts collection, and fix the client to one account id, disambiguating on domain, account
++    number or region when the name is shared. Follow account_id into incidents and pick the incident
++    whose recorded window holds the failure and whose affected service matches; follow incident_id
++    and the window into export-runs to fix the failed run ids; follow incident and run ids into
++    messages to read owner and assignee fields. Emit the account id, incident id, run ids and
++    window, the recorded cause code and description, and the owners verbatim.
++  why: The narrative supplies only search keys; the foreign-key chain supplies every emitted value.
++- title: Credit as rate applied to a recorded base
+   pattern: >-
+-    Read the SLA record for the matched account, take its credit terms and measurement rule,
+-    measure the failed window from the export-run timestamps, and compute the credit in the
+-    template's unit. Emit that figure, not the amount the customer demanded.
+-  why: A credit is a function of recorded policy and recorded downtime; either one alone is wrong.
+-- title: Strict template with nested artifacts
++    Read the SLA record for the matched account and extract the tier table, the measurement rule,
++    the base amount, the unit, the rounding and the cap. Measure the failed window from the runs'
++    own start and end fields, find the tier that contains that duration, and compute the credit as
++    the tier rate applied to the recorded base, rounded once at the end to the template's unit and
++    capped. Emit the figure in the credit leaf and state tier, duration, base and rate in the
++    credit note.
++  why: A credit is policy applied to measured downtime; the amount the customer demands is not evidence.
++- title: Ambiguous name, explicit discriminator
+   pattern: >-
+-    When the template nests response artifacts, build the object top-down from the template,
+-    fill each leaf only after its evidence is fixed, then re-walk the template to check every
+-    leaf. Prose leaves stay short, specific and grounded in the ids and dates already used.
+-  why: Nested templates fail on shape rather than on knowledge; walking the template catches both.
++    When two accounts or customers normalize to the same name, choose the one whose recorded fields
++    match a second independent key from the complaint (account number, contact domain, region, plan,
++    incident date) and hold that key steady through every later join. If both still fit, prefer the
++    record that actually owns the incident and run set the complaint describes, and note why.
++  why: A wrong-subject join yields a plausible answer that fails on identifiers rather than on prose.
++- title: Window fixed before anything is measured
++  pattern: >-
++    Turn relative phrases in the complaint (overnight, since the upgrade, for most of Tuesday) into
++    explicit run timestamps first. If the failed runs are not contiguous, report the span the SLA
++    measures, say which runs bound it, and keep the individual ids in the evidence table.
++  why: Duration, tier and credit all depend on the window being fixed from records before computation.
++- title: Nested artifacts built top-down
++  pattern: >-
++    Build the object from the template's own nesting, fill each leaf only after its evidence is
++    fixed, then walk the template again in order checking presence, parent, type, unit and enum.
++    Prose leaves stay one or two sentences and reuse the ids, dates and figures already emitted.
++  why: Nested templates fail on shape more often than on knowledge; walking the template catches both.

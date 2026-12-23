@@ -1,0 +1,11 @@
+checks:
+  - Verify temporal anchors — identify the snapshot/as-of date separately from the service, receipt, notice or decision date each rule names; select policy versions, rate schedules and deadline triggers from the event date, not the reporting date, discussion date or task date unless the rule says so.
+  - Verify the output contract — one valid JSON value, exact template keys, no extra keys or commentary, and the required file or response path.
+  - Verify types and enums — strings, numbers, booleans, arrays and nulls match the template; labels use permitted spelling and units.
+  - Verify source truth — identifiers, dates, statuses, policy version, rate schedule and record values match the retrieved evidence as of the stated date.
+  - Verify completeness — every requested routing, classification, criteria, packet, assistance, repricing or clinical field has an evidence-based value; unresolved items are not guessed.
+  - Verify conditional fields — adverse-only fields such as adverse letter type, alternative modality or appeal deadline are present only when the final determination is adverse and the template permits them; pending or non-adverse results use the permitted null or omission; absent modifiers remain null rather than a text label.
+  - Verify dates and arithmetic — deadlines start from the correct trigger and count the stated calendar or business time; units, modifiers, rounding, line amounts and totals recalculate, and totals equal the sum of reported rounded line values unless the governing rule explicitly says otherwise.
+  - Verify ordering and nulls — lists follow the required order, absent modifiers or values are null where permitted, and present empty lists are not replaced by null.
+  - Verify cross-field consistency — determination, criteria, packet gaps, assistance status, letter or alternative, deadline and next action do not contradict one another.
+  - Verify final state — JSON parses after the last edit and the saved file is the same object as the final response.

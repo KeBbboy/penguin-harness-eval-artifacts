@@ -1,0 +1,86 @@
+--- v1/skills/dgm-agent/SKILL.md
++++ v2/skills/dgm-agent/SKILL.md
+@@ -1,7 +1,8 @@
+ ---
+ name: dgm-agent
+-description: Harness of this Agent - read it in full before your first substantive action on a task.
+-version: 2026.12.14.1
++description: Harness of this Agent - read it in full before your first substantive
++  action on a task.
++version: 2026.12.14.2
+ ---
+ 
+ # Harness
+--- v1/skills/dgm-agent/strategy.md
++++ v2/skills/dgm-agent/strategy.md
+@@ -1 +1,19 @@
+-Solve the task directly from its statement. Inspect the workspace, available APIs, and input files carefully, verify all required fields and formats against the task instructions before writing the final answer, and keep only the output the task asks for.
++Solve the task directly from its statement. These tasks are evidence-retrieval jobs: a payload narrative makes several claims, the console API holds the authoritative records, and a strict JSON template fixes the shape of the answer. Work in this order.
++
++1. Fix the contract first. Read the answer template and the requirements file before touching the API. Write out every required key path, its type, its nesting and any enum or unit the template or requirements impose. Note whether additional keys are permitted and whether prose fields carry length or tone constraints. The final answer is that object and nothing else: no commentary, no keys the template does not name unless it explicitly allows them.
++
++2. Turn the narrative into questions. From the complaint and prompt, list the identifiers they mention (organization names, account or ticket numbers, dates, error strings, plan names) and the claims they make (an outage happened, an export failed, a credit is owed, someone is responsible). Each claim becomes one field of the answer, supported by a record rather than by the narrative.
++
++3. Read the catalog, then the collections. Start from GET /api/catalog to learn which collections exist and what their fields are called, then fetch whole collections instead of guessing ids. The console is small, so listing /api/enterprise/accounts, /incidents, /export-runs, /messages, /tickets, /customers, /lines, /bills, /plans, /devices, /outages and /api/contact-center/cases is cheaper than probing. Follow with the per-record endpoints you actually need, such as /api/enterprise/sla/{account_id}, /api/diagnostics/{ticket_id} and /api/troubleshooting/{ticket_id}.
++
++4. Join on keys, not on resemblance. Resolve the narrative subject to exactly one record per entity through id fields and foreign keys (account -> incidents -> export runs -> messages -> SLA terms). Prefer an exact id or code match over a similar-sounding name; when two candidates remain, use a second field (date, status, contact) to disambiguate and name the discriminator to yourself. Copy ids, names, statuses and timestamps verbatim from the records; never retype them from memory, and never paraphrase a value the template expects as an identifier.
++
++5. Derive only what the data and policy support. A root cause is the cause recorded on the incident, not the customer's hypothesis. An SLA credit is the policy from the SLA endpoint applied to the measured failed window (duration and affected scope), with the arithmetic done in the unit the template asks for. An owner is a person or team named in an owner or assignee field. If a required value has no supporting record, report the closest recorded fact rather than inventing one, keeping the field in the template's expected form.
++
++6. Respect time. Put timestamps in the format the records use (ISO 8601 where present) and express windows as the explicit start and end that the export run or incident records, not as a rounded phrase. Time zones come from the record, not from assumption.
++
++7. Write the artifacts the requirements enumerate. When the template asks for response artifacts (acknowledgement, cause summary, remediation, credit note, follow-up), fill each with the concrete ids, dates and figures already established, in short specific prose. Do not restate the complaint; state what the records show and what will happen next.
++
++8. Verify against the contract before answering. Re-read the template, walk every required key in your object, and confirm type, enum, unit and nesting; confirm every id you emit exists in the data you fetched and every figure is traceable to a record or a stated policy formula. Then write the JSON file.
++
++Keep the output the task asks for: the JSON object at the required path, valid and parseable.
+--- v1/skills/dgm-agent/checklist.md
++++ v2/skills/dgm-agent/checklist.md
+@@ -1 +1,21 @@
+-checks: []
++checks:
++- id: contract-read-first
++  check: The answer template and the requirements file were read before any API call, and every required key path, type, unit and enum was written down.
++- id: template-conformance
++  check: The final object contains exactly the keys the template names (plus any it explicitly allows), with the right nesting, types and units, and parses as JSON with no surrounding prose.
++- id: identifiers-verbatim
++  check: Every id, code, name and timestamp in the answer was copied from an API record and still exists in the fetched data.
++- id: entity-join-unambiguous
++  check: Each narrative entity resolved to exactly one record through id or foreign-key fields, with a named discriminator where names were ambiguous.
++- id: causes-from-records
++  check: Root cause, status and severity come from recorded fields, not from the complainant's wording.
++- id: sla-credit-computed
++  check: The credit follows the SLA endpoint's terms applied to the measured failed window, in the unit the template requires.
++- id: times-explicit
++  check: Windows carry explicit start and end timestamps in the records' own format and time zone.
++- id: artifacts-specific
++  check: Each requested response artifact cites the concrete ids, dates and figures already established, with no filler and no restatement of the complaint.
++- id: no-unsupported-values
++  check: No value is invented; anything the data does not support was replaced by the closest recorded fact in the expected form.
++- id: output-path
++  check: The answer was written to the required file path as the only deliverable.
+--- v1/skills/dgm-agent/examples.md
++++ v2/skills/dgm-agent/examples.md
+@@ -1 +1,21 @@
+-entries: []
++entries:
++- title: Multi-entity complaint resolved by joins
++  pattern: >-
++    A complaint names an organization, a date range and a failed operation. Fetch the catalog,
++    list the account, incident, export-run and message collections, then follow foreign keys from
++    the matched account to its incidents, from those incidents to the runs inside the named
++    window, and from the runs to the messages that name owners. Answer with the account id,
++    incident id, run window, recorded cause and the owner fields, each copied verbatim.
++  why: The narrative supplies the search keys; the records supply every emitted value.
++- title: SLA credit derived from policy, not from the request
++  pattern: >-
++    Read the SLA record for the matched account, take its credit terms and measurement rule,
++    measure the failed window from the export-run timestamps, and compute the credit in the
++    template's unit. Emit that figure, not the amount the customer demanded.
++  why: A credit is a function of recorded policy and recorded downtime; either one alone is wrong.
++- title: Strict template with nested artifacts
++  pattern: >-
++    When the template nests response artifacts, build the object top-down from the template,
++    fill each leaf only after its evidence is fixed, then re-walk the template to check every
++    leaf. Prose leaves stay short, specific and grounded in the ids and dates already used.
++  why: Nested templates fail on shape rather than on knowledge; walking the template catches both.
