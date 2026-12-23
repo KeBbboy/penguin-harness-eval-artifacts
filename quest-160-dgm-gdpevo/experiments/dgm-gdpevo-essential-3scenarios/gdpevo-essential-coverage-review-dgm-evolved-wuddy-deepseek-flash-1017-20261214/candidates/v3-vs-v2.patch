@@ -1,5 +1,7 @@
---- v2/skills/dgm-agent/SKILL.md
-+++ v3/skills/dgm-agent/SKILL.md
+diff --git a/skills/dgm-agent/SKILL.md b/skills/dgm-agent/SKILL.md
+index ab0b8a8..b91a64d 100644
+--- a/skills/dgm-agent/SKILL.md
++++ b/skills/dgm-agent/SKILL.md
 @@ -2,7 +2,7 @@
  name: dgm-agent
  description: Harness of this Agent - read it in full before your first substantive
@@ -9,7 +11,7 @@
  ---
  
  # Harness
-@@ -13,11 +13,11 @@
+@@ -13,11 +13,11 @@ Read `strategy.md`, `checklist.md` and `examples.md` in this directory as the pr
  
  ## Procedure
  
@@ -25,8 +27,53 @@
 +5. Draft the answer. Produce one JSON value in the template's exact shape. Keep identifiers, codes, labels and dates as the environment or template uses them. Use null only where the template permits null, preserve required ordering, and keep rationale fields concise, factual and traceable to the record. Fill conditional fields only when their condition is established; otherwise use the template's permitted null or omission, never a guessed adverse or zero value.
 +6. Verify before finishing. Run every item in `checklist.md`: parse the JSON, check key and type completeness against the template, recheck source facts and date anchors, recalculate dates and money, verify conditional fields, sort order and null handling, and confirm there are no extra keys or commentary. Save it to the required path when a path is specified; in the final reply return only what the task requests. If any check fails, correct the answer and verify again.
  
- When instructions conflict, follow the explicit task instruction, then the answer template, then the environment's effective-dated rules. If a required fact cannot be established from allowed sources, represent the uncertainty in the field the template provides rather than guessing.--- v2/skills/dgm-agent/strategy.md
-+++ v3/skills/dgm-agent/strategy.md
+ When instructions conflict, follow the explicit task instruction, then the answer template, then the environment's effective-dated rules. If a required fact cannot be established from allowed sources, represent the uncertainty in the field the template provides rather than guessing.
+\ No newline at end of file
+diff --git a/skills/dgm-agent/checklist.md b/skills/dgm-agent/checklist.md
+index 96edfa8..666f73e 100644
+--- a/skills/dgm-agent/checklist.md
++++ b/skills/dgm-agent/checklist.md
+@@ -1,9 +1,11 @@
+ checks:
++  - Verify temporal anchors — identify the snapshot/as-of date separately from the service, receipt, notice or decision date each rule names; select policy versions, rate schedules and deadline triggers from the event date, not the reporting date, discussion date or task date unless the rule says so.
+   - Verify the output contract — one valid JSON value, exact template keys, no extra keys or commentary, and the required file or response path.
+   - Verify types and enums — strings, numbers, booleans, arrays and nulls match the template; labels use permitted spelling and units.
+   - Verify source truth — identifiers, dates, statuses, policy version, rate schedule and record values match the retrieved evidence as of the stated date.
+   - Verify completeness — every requested routing, classification, criteria, packet, assistance, repricing or clinical field has an evidence-based value; unresolved items are not guessed.
+-  - Verify dates and arithmetic — deadlines start from the correct trigger and count the stated calendar or business time; units, modifiers, rounding, line amounts and totals recalculate.
++  - Verify conditional fields — adverse-only fields such as adverse letter type, alternative modality or appeal deadline are present only when the final determination is adverse and the template permits them; pending or non-adverse results use the permitted null or omission; absent modifiers remain null rather than a text label.
++  - Verify dates and arithmetic — deadlines start from the correct trigger and count the stated calendar or business time; units, modifiers, rounding, line amounts and totals recalculate, and totals equal the sum of reported rounded line values unless the governing rule explicitly says otherwise.
+   - Verify ordering and nulls — lists follow the required order, absent modifiers or values are null where permitted, and present empty lists are not replaced by null.
+-  - Verify cross-field consistency — determination, criteria, packet gaps, assistance status, letter or alternative and next action do not contradict one another.
++  - Verify cross-field consistency — determination, criteria, packet gaps, assistance status, letter or alternative, deadline and next action do not contradict one another.
+   - Verify final state — JSON parses after the last edit and the saved file is the same object as the final response.
+\ No newline at end of file
+diff --git a/skills/dgm-agent/examples.md b/skills/dgm-agent/examples.md
+index cfe9cb9..9a6a611 100644
+--- a/skills/dgm-agent/examples.md
++++ b/skills/dgm-agent/examples.md
+@@ -1,11 +1,11 @@
+ entries:
+   - |
+-    Worked pattern: an appeal record has an old policy and a newer effective policy. The task is as of a date between them. Select the policy effective on the relevant date, evaluate its criteria in order, and state an unresolved criterion as unresolved when the record lacks the required trial; do not borrow the newer policy's rule.
++    Worked pattern: an appeal record has an old policy and a newer effective policy. The task is as of a date between them. Select the policy effective on the relevant service, receipt or decision date named by the rule, evaluate its criteria in order, and state an unresolved criterion as unresolved when the record lacks the required trial; do not borrow the newer policy's rule or use the task date mechanically.
+   - |
+-    Worked pattern: a deadline rule says ten business days after receipt of a complete packet. Find the packet-complete event date, apply the rule's weekend and holiday convention, and report the resulting date. Do not count from the case-open date or from the task as-of date.
++    Worked pattern: a deadline rule says ten business days after receipt of a complete packet. Find the packet-complete event date, apply the rule's weekend and holiday convention, and report the resulting date. Do not count from the case-open date, discussion date or task as-of date.
+   - |
+-    Worked pattern: a claim line has two candidate schedules, one for a different place of service or date. Choose the schedule matching every key the rule names, apply the line's modifier adjustment and units, round to cents, and reconcile the total to the lines. Keep an absent modifier as null.
++    Worked pattern: a claim is reviewed in a later reporting queue but the service occurred earlier. Select the rate schedule by the service date and every key the rule names such as code, place of service, product and geography, not by the reporting date alone. Apply the line's modifier adjustment and units, round each reported line, and reconcile the total to the sum of the reported rounded line values. Keep an absent modifier null.
+   - |
+     Worked pattern: a manufacturer program screens uninsured or underinsured patients. Record the screen outcome from the documented facts and terms, call it a screening rather than an enrollment, and name the next action supported by the record.
+   - |
+-    Worked pattern: a peer-to-peer note reports a discussion but the determination field is still pending. The final result follows the documented reviewer decision and status; if it is adverse, apply the policy's appeal deadline and alternative-modality rule, otherwise do not emit an adverse-only value as if it applied.
+\ No newline at end of file
++    Worked pattern: a peer-to-peer discussion exists, but the documented reviewer determination is approved or still pending. Do not populate adverse-only fields such as adverse letter type, recommended alternative or adverse appeal deadline; use the template's permitted null or omission. If the final result is adverse, compute the policy's deadline from the notice or decision date the rule names, not from the discussion date or the task as-of date.
+\ No newline at end of file
+diff --git a/skills/dgm-agent/strategy.md b/skills/dgm-agent/strategy.md
+index 3d06f48..4afe586 100644
+--- a/skills/dgm-agent/strategy.md
++++ b/skills/dgm-agent/strategy.md
 @@ -1,24 +1,26 @@
  # Strategy
  
@@ -60,35 +107,5 @@
 +- Classify every template key as always required or conditional before drafting. Record the condition for each conditional key from the template, prompt or policy; emit a value only when the condition is documented, and otherwise use null or omission only where the template allows it. Do not convert an absent item into `none`, zero or a negative finding.
  - Prefer a neutral unresolved value over a fabricated decisive one; the template's allowed null or unresolved choices define what is expressible.
  - Cite the concrete record fact in any rationale, including the relevant date or identifier. Keep it short enough to fit the field.
- - Re-read the question after drafting and confirm every requested component is represented once, in the intended field, with the intended type.--- v2/skills/dgm-agent/checklist.md
-+++ v3/skills/dgm-agent/checklist.md
-@@ -1,9 +1,11 @@
- checks:
-+  - Verify temporal anchors — identify the snapshot/as-of date separately from the service, receipt, notice or decision date each rule names; select policy versions, rate schedules and deadline triggers from the event date, not the reporting date, discussion date or task date unless the rule says so.
-   - Verify the output contract — one valid JSON value, exact template keys, no extra keys or commentary, and the required file or response path.
-   - Verify types and enums — strings, numbers, booleans, arrays and nulls match the template; labels use permitted spelling and units.
-   - Verify source truth — identifiers, dates, statuses, policy version, rate schedule and record values match the retrieved evidence as of the stated date.
-   - Verify completeness — every requested routing, classification, criteria, packet, assistance, repricing or clinical field has an evidence-based value; unresolved items are not guessed.
--  - Verify dates and arithmetic — deadlines start from the correct trigger and count the stated calendar or business time; units, modifiers, rounding, line amounts and totals recalculate.
-+  - Verify conditional fields — adverse-only fields such as adverse letter type, alternative modality or appeal deadline are present only when the final determination is adverse and the template permits them; pending or non-adverse results use the permitted null or omission; absent modifiers remain null rather than a text label.
-+  - Verify dates and arithmetic — deadlines start from the correct trigger and count the stated calendar or business time; units, modifiers, rounding, line amounts and totals recalculate, and totals equal the sum of reported rounded line values unless the governing rule explicitly says otherwise.
-   - Verify ordering and nulls — lists follow the required order, absent modifiers or values are null where permitted, and present empty lists are not replaced by null.
--  - Verify cross-field consistency — determination, criteria, packet gaps, assistance status, letter or alternative and next action do not contradict one another.
-+  - Verify cross-field consistency — determination, criteria, packet gaps, assistance status, letter or alternative, deadline and next action do not contradict one another.
-   - Verify final state — JSON parses after the last edit and the saved file is the same object as the final response.--- v2/skills/dgm-agent/examples.md
-+++ v3/skills/dgm-agent/examples.md
-@@ -1,11 +1,11 @@
- entries:
-   - |
--    Worked pattern: an appeal record has an old policy and a newer effective policy. The task is as of a date between them. Select the policy effective on the relevant date, evaluate its criteria in order, and state an unresolved criterion as unresolved when the record lacks the required trial; do not borrow the newer policy's rule.
-+    Worked pattern: an appeal record has an old policy and a newer effective policy. The task is as of a date between them. Select the policy effective on the relevant service, receipt or decision date named by the rule, evaluate its criteria in order, and state an unresolved criterion as unresolved when the record lacks the required trial; do not borrow the newer policy's rule or use the task date mechanically.
-   - |
--    Worked pattern: a deadline rule says ten business days after receipt of a complete packet. Find the packet-complete event date, apply the rule's weekend and holiday convention, and report the resulting date. Do not count from the case-open date or from the task as-of date.
-+    Worked pattern: a deadline rule says ten business days after receipt of a complete packet. Find the packet-complete event date, apply the rule's weekend and holiday convention, and report the resulting date. Do not count from the case-open date, discussion date or task as-of date.
-   - |
--    Worked pattern: a claim line has two candidate schedules, one for a different place of service or date. Choose the schedule matching every key the rule names, apply the line's modifier adjustment and units, round to cents, and reconcile the total to the lines. Keep an absent modifier as null.
-+    Worked pattern: a claim is reviewed in a later reporting queue but the service occurred earlier. Select the rate schedule by the service date and every key the rule names such as code, place of service, product and geography, not by the reporting date alone. Apply the line's modifier adjustment and units, round each reported line, and reconcile the total to the sum of the reported rounded line values. Keep an absent modifier null.
-   - |
-     Worked pattern: a manufacturer program screens uninsured or underinsured patients. Record the screen outcome from the documented facts and terms, call it a screening rather than an enrollment, and name the next action supported by the record.
-   - |
--    Worked pattern: a peer-to-peer note reports a discussion but the determination field is still pending. The final result follows the documented reviewer decision and status; if it is adverse, apply the policy's appeal deadline and alternative-modality rule, otherwise do not emit an adverse-only value as if it applied.+    Worked pattern: a peer-to-peer discussion exists, but the documented reviewer determination is approved or still pending. Do not populate adverse-only fields such as adverse letter type, recommended alternative or adverse appeal deadline; use the template's permitted null or omission. If the final result is adverse, compute the policy's deadline from the notice or decision date the rule names, not from the discussion date or the task as-of date.
+ - Re-read the question after drafting and confirm every requested component is represented once, in the intended field, with the intended type.
+\ No newline at end of file
