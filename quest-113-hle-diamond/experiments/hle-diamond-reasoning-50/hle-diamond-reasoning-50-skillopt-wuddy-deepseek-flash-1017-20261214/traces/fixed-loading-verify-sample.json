@@ -1,0 +1,53 @@
+{
+  "sanitization_note": "Fix-verification loading excerpt only; question text, solving steps, answer, credentials, and host paths are omitted.",
+  "purpose": "Single-trial Harbor verification showing that including stock system_config.yaml in agent_state_tar prevents PenguinHarness 0.2.20 loadAgentState() from overwriting AGENTS.md, restores [developer_instructions], and causes the solver to read skills/hle-reasoning/SKILL.md on its first tool call.",
+  "split": "hle-diamond-reasoning-50-test",
+  "task_id": "CASE-HLE-66f19a7b768aced3a5e2ba8a",
+  "trial_name": "HLE-66f19a7b768aced3a5e2ba8a__5RorgqN",
+  "session_id": "session-2026-12-23-14-59-27-cba9e7c5",
+  "session_meta_timestamp": "2026-12-23T14:59:27.426Z",
+  "agent_state_loading": {
+    "result_metadata_agent_state": "custom",
+    "penguin_agent_state_txt_entries": [
+      "./AGENTS.md",
+      "./memory/user/MEMORY.md",
+      "./skills/hle-reasoning/SKILL.md",
+      "./system_config.yaml"
+    ]
+  },
+  "system_prompt_loading_evidence": {
+    "developer_instructions_block": [
+      "L65: [developer_instructions]",
+      "L66: Custom instructions from the developer-editable AGENTS.md.",
+      "L67: ",
+      "L68: Read and apply the installed Skill at `skills/hle-reasoning/SKILL.md` before solving the assigned question. Do not modify or write to any skill files.",
+      "L69: [/developer_instructions]"
+    ],
+    "skills_block": [
+      "L74: # Skills",
+      "L75: Skills are reusable instruction packages at `<app_data_dir>/agents/<agent_id>/agent_state/skills/<skill_name>/SKILL.md`. When a task matches one below, or the user asks for one (the message may start with a [use_skills] block naming them), read that SKILL.md in full with read_file, then follow it. If a request names a skill without a concrete task, ask the user what they need first.",
+      "L76: - `hle-reasoning` — Disciplined scientific reasoning, verification, and answer formatting for HLE-Diamond.",
+      "L77: "
+    ],
+    "archive_agents_md_instruction_found_in_system_prompt": true,
+    "hle_reasoning_skill_listed": true
+  },
+  "skill_md_read_event": {
+    "call": {
+      "trace_line": 7,
+      "timestamp": "2026-12-23T14:59:29.747Z",
+      "tool_call_id": "call_12f420a7ea0d4ecd86d5c63c",
+      "tool": "read_file",
+      "arguments": "{\"file_path\": \"/opt/penguin-bench/home/projects/default_project/agents/default_agent/agent_state/skills/hle-reasoning/SKILL.md\"}"
+    },
+    "output": {
+      "trace_line": 11,
+      "timestamp": "2026-12-23T14:59:29.770Z",
+      "tool_call_id": "call_12f420a7ea0d4ecd86d5c63c",
+      "bytes": 1185,
+      "sha256": "64b46c596ed0cdd3c6f7449e514b6a95f419167bd291d79fc7a250d56ec1fd77",
+      "exact_match_frozen_skill_md": true
+    },
+    "is_first_tool_call_in_session": true
+  }
+}
