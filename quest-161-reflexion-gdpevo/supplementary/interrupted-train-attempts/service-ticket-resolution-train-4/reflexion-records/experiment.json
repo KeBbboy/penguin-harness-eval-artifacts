@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "plugin": "reflexion-rsi-toolkit@0.1.1",
+  "scenario": "service-ticket-resolution",
+  "judge_url": "http://127.0.0.1:9003/api/judge",
+  "initialized_at": "2026-12-14T10:17:11Z",
+  "harness_mode": "state",
+  "target_agent_id": "target_agent",
+  "h0_version": 1,
+  "skill_version": "2026.12.14.1",
+  "skill_md_sha256": "9610ab9ce7e737a6d7271c822c5c274162643a263be48d19a15b3398cd8c0c7f",
+  "seed_buffer_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+  "reader_line_sha256": "a3b2f7bdfd9f4c4eb686f5bdc867dc0aee5e0d70f097c0b64d4af4c22d6a3d89",
+  "h0_state_digest": "2fe465ec39e9ca1eb80338956c05c106abb39874c6e38b9217dcbc62f7980c95",
+  "parameters": {
+    "N": 3,
+    "K": 3,
+    "early_stop": 100.0
+  }
+}

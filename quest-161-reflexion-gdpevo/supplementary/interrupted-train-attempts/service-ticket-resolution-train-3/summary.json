@@ -1,0 +1,53 @@
+{
+  "scenario": "service-ticket-resolution",
+  "job_name": "service-ticket-resolution-train-3",
+  "trial_id": "train_tasks__XgApXns",
+  "cause_category": "http_503",
+  "infrastructure_failure_note": "Upstream Wuddy 503 no_healthy_account exhausted 6 PenguinHarness retries during Trial 1 train_002 (incomplete run, skill missing)",
+  "started_at": "2026-12-14T10:06:20.000165",
+  "finished_at": "2026-12-14T10:14:39.469482",
+  "exception_type": null,
+  "progress_when_stopped": "mid Trial 1 (train_002 answered; upstream HTTP 503 exhausted 6 retries)",
+  "answers_written": [
+    "train_002.json"
+  ],
+  "reflection_written": false,
+  "v1_reflections": {
+    "bytes": 58,
+    "sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b"
+  },
+  "v2_reflections": null,
+  "skill_dir_files": [],
+  "tokens": {
+    "n_input_tokens": 951943,
+    "n_cache_tokens": 877056,
+    "n_output_tokens": 30093,
+    "requests": 88
+  },
+  "collected_files": {
+    "reflexion_records": [
+      "experiment.json",
+      "trials/t1.json"
+    ],
+    "traces": [
+      "traces/default_agent_2026-12-14_session-2026-12-14-10-07-18-6b5c25c6_001.jsonl",
+      "traces/target_agent_2026-12-14_session-2026-12-14-10-08-14-083f789a_001.jsonl",
+      "traces/target_agent_2026-12-14_session-2026-12-14-10-10-44-b1f51454_001.jsonl",
+      "traces/target_agent_2026-12-14_session-2026-12-14-10-11-58-5fca7cbd_001.jsonl"
+    ],
+    "has_verifier_summary": true,
+    "has_server_log": true
+  },
+  "missing_from_harbor": [],
+  "retained_restart_verification": {
+    "retained_job": "service-ticket-resolution-train-7",
+    "retained_trial_id": "train_tasks__jLkKetw",
+    "started_at": "2026-12-18T15:04:22.156243",
+    "initialized_at": "2026-12-18T15:05:32Z",
+    "agent_state_tar": "train-state-service-ticket-resolution.tar.gz",
+    "seed_buffer_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+    "v1_reflections_bytes": 58,
+    "v1_reflections_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+    "v1_reflections_empty_h0": true
+  }
+}

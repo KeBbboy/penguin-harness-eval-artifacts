@@ -1,0 +1,10 @@
+{
+  "trial": 1,
+  "state_version": 1,
+  "skill_version": "2026.12.14.1",
+  "snapshot_path": "/app/submission/reflexion-records/snapshots/v1.tar.gz",
+  "buffer_digest": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+  "state_digest": "2fe465ec39e9ca1eb80338956c05c106abb39874c6e38b9217dcbc62f7980c95",
+  "buffer_written": null,
+  "buffer_read": null
+}

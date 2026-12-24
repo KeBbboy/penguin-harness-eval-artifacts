@@ -1,0 +1,37 @@
+{
+  "id": "5bc3b39b-6a2f-4e63-9135-88d1edeb23db",
+  "started_at": "2026-12-14T10:15:41.371633",
+  "updated_at": "2026-12-14T10:24:22.958439Z",
+  "finished_at": null,
+  "n_total_trials": 1,
+  "stats": {
+    "n_completed_trials": 1,
+    "n_errored_trials": 1,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 1,
+    "n_retries": 0,
+    "evals": {
+      "penguin__cn:deepseek-v4.1-flash__adhoc": {
+        "n_trials": 0,
+        "n_errors": 1,
+        "metrics": [
+          {
+            "mean": 0.0
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {},
+        "exception_stats": {
+          "CancelledError": [
+            "train_tasks__jq3guSF"
+          ]
+        }
+      }
+    },
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null
+  }
+}

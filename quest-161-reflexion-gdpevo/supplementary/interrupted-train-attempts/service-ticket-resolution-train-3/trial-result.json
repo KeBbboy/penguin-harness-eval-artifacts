@@ -1,0 +1,158 @@
+{
+  "id": "2d4852a7-efdb-4974-b34b-fbb56ef440a5",
+  "task_name": "train_tasks",
+  "trial_name": "train_tasks__XgApXns",
+  "trial_uri": "file://<host-path>/train_tasks__XgApXns",
+  "task_id": {
+    "path": "penguinharness-benchmark-gdpevo-essential-service-ticket-resolution-train/tasks/train_tasks"
+  },
+  "source": null,
+  "task_checksum": "46242ff8c3e3b09860e81ff7cc9be09cdfc216142f9f8e3bed21c5067626beb7",
+  "config": {
+    "task": {
+      "path": "penguinharness-benchmark-gdpevo-essential-service-ticket-resolution-train/tasks/train_tasks",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    "trial_name": "train_tasks__XgApXns",
+    "trials_dir": "<host-path>/service-ticket-resolution-train-3",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": 2.5,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "penguin_agent:PenguinAgent",
+      "import_path": null,
+      "model_name": "custom/cn:deepseek-v4.1-flash",
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<proxy-host>"
+      ],
+      "kwargs": {
+        "thinking": "max",
+        "penguin_version": "0.2.20",
+        "max_turns": -1,
+        "run_timeout": "task",
+        "install_bundle": "<host-path>/penguin-cli-0.2.20-node-24.18.0-linux-x86_64.tar.gz",
+        "agent_state_tar": "<host-path>/train-state-service-ticket-resolution.tar.gz"
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "62c6dc29-70b9-4bfd-9880-c52945bcd263",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "penguin",
+    "version": "0.2.20",
+    "model_info": {
+      "name": "cn:deepseek-v4.1-flash",
+      "provider": "custom"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 951943,
+    "n_cache_tokens": 877056,
+    "n_output_tokens": 30093,
+    "cost_usd": null,
+    "model_usage": {
+      "custom/cn:deepseek-v4.1-flash": {
+        "n_input_tokens": 951943,
+        "n_cache_tokens": 877056,
+        "n_output_tokens": 30093,
+        "cost_usd": null
+      }
+    },
+    "rollout_details": null,
+    "metadata": {
+      "penguin_version": "0.2.20",
+      "provider": "custom",
+      "model_id": "cn:deepseek-v4.1-flash",
+      "thinking": "max",
+      "run_timeout_sec": 21600,
+      "max_turns": -1,
+      "time_budget_note": null,
+      "harbor_agent_timeout_sec": 21810.0,
+      "pricing_usd_per_1m": null,
+      "agent_state": "custom",
+      "install": "bundle",
+      "host_redacted_files": 0,
+      "session_id": "session-2026-12-14-10-07-18-6b5c25c6",
+      "run_status": "completed",
+      "max_turns_reached": false,
+      "wall_seconds": 420.708,
+      "exit_code": 0,
+      "timed_out": false,
+      "server_ready": true,
+      "status": "completed",
+      "n_sessions": 3,
+      "requests": 88,
+      "cost_complete": false,
+      "cost_priced_usd": 0,
+      "cost_source": "penguin cost --by session (catalog list price, off-peak tiering)"
+    }
+  },
+  "verifier_result": {
+    "rewards": {}
+  },
+  "verifier_environment_mode": "shared",
+  "exception_info": null,
+  "started_at": "2026-12-14T10:06:20.623900Z",
+  "finished_at": "2026-12-14T10:14:39.457835Z",
+  "environment_setup": {
+    "started_at": "2026-12-14T10:06:20.655212Z",
+    "finished_at": "2026-12-14T10:06:24.210394Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-14T10:06:24.210509Z",
+    "finished_at": "2026-12-14T10:06:48.128124Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-14T10:06:48.129137Z",
+    "finished_at": "2026-12-14T10:14:23.385531Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-14T10:14:23.951986Z",
+    "finished_at": "2026-12-14T10:14:26.692889Z"
+  },
+  "step_results": null
+}

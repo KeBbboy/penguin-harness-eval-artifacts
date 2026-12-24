@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "score_expr": "r['score']",
+      "reward": 0.0,
+      "answer_status": "missing",
+      "task": "tg003-train-001",
+      "task_id": "train_001"
+    },
+    {
+      "score_expr": "r['score']",
+      "grader_exit": 0,
+      "reward": 1.0,
+      "raw_value": 1.0,
+      "answer_status": "scored",
+      "task": "tg003-train-002",
+      "task_id": "train_002"
+    },
+    {
+      "score_expr": "r['score']",
+      "reward": 0.0,
+      "answer_status": "missing",
+      "task": "tg003-train-003",
+      "task_id": "train_003"
+    },
+    {
+      "score_expr": "r['score']",
+      "reward": 0.0,
+      "answer_status": "missing",
+      "task": "tg003-train-004",
+      "task_id": "train_004"
+    },
+    {
+      "score_expr": "r['score']",
+      "reward": 0.0,
+      "answer_status": "missing",
+      "task": "tg003-train-005",
+      "task_id": "train_005"
+    }
+  ],
+  "skill_status": "missing",
+  "complete": false,
+  "answer_status": "scored",
+  "reward": 0.2
+}

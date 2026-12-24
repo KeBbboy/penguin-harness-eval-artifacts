@@ -1,0 +1,44 @@
+penguin-server started: http://localhost:34211
+Data root: /opt/penguin-bench/home
+SQLite: /opt/penguin-bench/home/web.db
+Web dist: /opt/penguin-bench/npm/lib/node_modules/@prismshadow/penguin-cli/node_modules/@prismshadow/penguin-server/web-dist
+[server] harness image copied into /opt/penguin-bench/home (v0.2.20)
+Agent CLI: /opt/penguin-bench/home/bin/penguin -> /opt/penguin-bench/npm/lib/node_modules/@prismshadow/penguin-cli/dist/penguin.js (own-entry)
+[plugins] module @penguinharness/browser-automation: listed for default_project (preinstalled, once for a Project created before it)
+[plugins] module @penguinharness/multimodal-tools: listed for default_project (preinstalled, once for a Project created before it)
+[plugins] module @penguinharness/storage: listed for default_project (preinstalled, once for a Project created before it)
+GET /api/projects/default_project/usage 404 9ms
+GET /api/projects/default_project/usage 404 31ms
+GET /api/projects/default_project/usage 404 2ms
+GET /api/projects/default_project/usage 404 4ms
+GET /api/projects/default_project/usage 200 9ms
+GET /api/projects/default_project/usage 200 10ms
+[plugins] module @penguinharness/agent-state-git: listed for default_project (preinstalled)
++-----------------------------------------------------------------------------------------------+
+|   This server has no admin password yet. Open this link to claim it:                          |
+|                                                                                               |
+|     http://localhost:34211/api/auth/claim?token=<redacted>   |
+|                                                                                               |
+|   The link lasts 30 days or until a password is set; restarting prints a fresh one.           |
++-----------------------------------------------------------------------------------------------+
+[agent-state-git] git 2.56.1 from bundled linux-x64
+[agent-state] agent-state-git: git 2.56.1 (dugite) records Agent State versions
+PUT /api/projects/default_project/agents/default_agent/config 200 64ms
+PUT /api/projects/default_project/agents/default_agent/config 200 72ms
+GET /api/projects/default_project/agents/default_agent/config 200 20ms
+GET /api/projects/default_project/agents/default_agent/config 200 21ms
+POST /api/projects/default_project/agents/default_agent/sessions 201 246ms
+POST /api/projects/default_project/agents/default_agent/sessions 201 248ms
+PATCH /api/sessions/session-2026-12-14-10-07-18-6b5c25c6 200 6ms
+PATCH /api/sessions/session-2026-12-14-10-07-18-6b5c25c6 200 8ms
+GET /api/sessions/session-2026-12-14-10-07-18-6b5c25c6/stream 200 10ms
+GET /api/sessions/session-2026-12-14-10-07-18-6b5c25c6/stream 200 11ms
+POST /api/sessions/session-2026-12-14-10-07-18-6b5c25c6/tasks 202 118ms
+POST /api/sessions/session-2026-12-14-10-07-18-6b5c25c6/tasks 202 120ms
+POST /api/projects/default_project/agents 201 504ms
+POST /api/projects/default_project/agents 201 508ms
+GET /api/projects/default_project/usage 200 12ms
+GET /api/projects/default_project/usage 200 13ms
+GET /api/projects/default_project/usage 200 7ms
+GET /api/projects/default_project/usage 200 7ms
+Received SIGTERM, shutting down…

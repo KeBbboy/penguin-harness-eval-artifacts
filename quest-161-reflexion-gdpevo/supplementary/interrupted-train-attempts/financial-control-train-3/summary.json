@@ -1,0 +1,54 @@
+{
+  "scenario": "financial-control",
+  "job_name": "financial-control-train-3",
+  "trial_id": "train_tasks__tqRyzV5",
+  "cause_category": "http_503",
+  "infrastructure_failure_note": "Upstream Wuddy 503 no_healthy_account exhausted 6 PenguinHarness retries during Trial 1 train_004 (10:18:25Z, incomplete run, skill missing)",
+  "started_at": "2026-12-14T10:06:24.968852",
+  "finished_at": "2026-12-14T10:18:48.487995",
+  "exception_type": null,
+  "progress_when_stopped": "mid Trial 1 (train_002 answered, train_003 drafted; upstream HTTP 503 exhausted 6 retries during train_004)",
+  "answers_written": [
+    "train_002.json"
+  ],
+  "reflection_written": false,
+  "v1_reflections": {
+    "bytes": 58,
+    "sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b"
+  },
+  "v2_reflections": null,
+  "skill_dir_files": [],
+  "tokens": {
+    "n_input_tokens": 1318642,
+    "n_cache_tokens": 1195136,
+    "n_output_tokens": 41314,
+    "requests": 104
+  },
+  "collected_files": {
+    "reflexion_records": [
+      "experiment.json",
+      "trials/t1.json"
+    ],
+    "traces": [
+      "traces/default_agent_2026-12-14_session-2026-12-14-10-07-24-7b917789_001.jsonl",
+      "traces/target_agent_2026-12-14_session-2026-12-14-10-07-48-a56168ad_001.jsonl",
+      "traces/target_agent_2026-12-14_session-2026-12-14-10-13-06-74ea8679_001.jsonl",
+      "traces/target_agent_2026-12-14_session-2026-12-14-10-14-58-870d5180_001.jsonl",
+      "traces/target_agent_2026-12-14_session-2026-12-14-10-15-57-1f6fe53b_001.jsonl"
+    ],
+    "has_verifier_summary": true,
+    "has_server_log": true
+  },
+  "missing_from_harbor": [],
+  "retained_restart_verification": {
+    "retained_job": "financial-control-train-4",
+    "retained_trial_id": "train_tasks__p2xtDGf",
+    "started_at": "2026-12-14T11:22:23.281444",
+    "initialized_at": "2026-12-14T11:23:41Z",
+    "agent_state_tar": "train-state-financial-control.tar.gz",
+    "seed_buffer_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+    "v1_reflections_bytes": 58,
+    "v1_reflections_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+    "v1_reflections_empty_h0": true
+  }
+}

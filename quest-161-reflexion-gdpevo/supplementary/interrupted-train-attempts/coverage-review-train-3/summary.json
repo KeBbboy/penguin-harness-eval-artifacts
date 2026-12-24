@@ -1,0 +1,67 @@
+{
+  "scenario": "coverage-review",
+  "job_name": "coverage-review-train-3",
+  "trial_id": "train_tasks__qCUxkNT",
+  "cause_category": "manual_stop",
+  "infrastructure_failure_note": "Paused per coordinator #37 sequential Wuddy schedule (stopped mid-Trial-2; will rerun cleanly on via queuing proxy)",
+  "started_at": "2026-12-14T10:06:14.131969",
+  "finished_at": "2026-12-14T10:24:19.969300Z",
+  "exception_type": "CancelledError",
+  "progress_when_stopped": "mid Trial 2 (Trial 1 completed 88.42, reflection v2 written at 10:20:08Z, Trial 2 started; stopped via SIGTERM at 10:24:20Z)",
+  "answers_written": [
+    "train_001.json",
+    "train_002.json",
+    "train_003.json",
+    "train_004.json",
+    "train_005.json"
+  ],
+  "reflection_written": true,
+  "v1_reflections": {
+    "bytes": 58,
+    "sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b"
+  },
+  "v2_reflections": {
+    "bytes": 1353,
+    "sha256": "2cb1777f372ac8d5ed28982e784e0841950c7e41e2d1fb66649a4c532350fe32"
+  },
+  "skill_dir_files": [
+    "SKILL.md",
+    "reflections.md"
+  ],
+  "tokens": {
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "requests": null
+  },
+  "collected_files": {
+    "reflexion_records": [
+      "experiment.json",
+      "best.json",
+      "trials/t1.json",
+      "trials/t2.json",
+      "reflections/r1_reply.txt",
+      "v2-reflections.md"
+    ],
+    "traces": [],
+    "has_verifier_summary": false,
+    "has_server_log": true
+  },
+  "missing_from_harbor": [
+    "agent/penguin/traces/*.jsonl (not collected by Harbor on SIGTERM CancelledError)",
+    "token usage & penguin-cost-by-*.json (not collected by Harbor on SIGTERM CancelledError)",
+    "verifier/training-summary.json (verifier did not run after SIGTERM CancelledError)",
+    "agent/penguin-outcome.json (not written on SIGTERM CancelledError)"
+  ],
+  "retained_restart_verification": {
+    "retained_job": "coverage-review-train-4",
+    "retained_trial_id": "train_tasks__Xoee7ue",
+    "started_at": "2026-12-14T10:51:29.247093",
+    "initialized_at": "2026-12-14T10:52:32Z",
+    "agent_state_tar": "train-state-coverage-review.tar.gz",
+    "seed_buffer_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+    "v1_reflections_bytes": 58,
+    "v1_reflections_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+    "v1_reflections_empty_h0": true
+  }
+}

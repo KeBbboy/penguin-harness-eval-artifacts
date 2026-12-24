@@ -1,0 +1,158 @@
+{
+  "id": "c5b79f5b-ee88-487c-b7db-37a99b8a9a29",
+  "task_name": "train_tasks",
+  "trial_name": "train_tasks__tqRyzV5",
+  "trial_uri": "file://<host-path>/train_tasks__tqRyzV5",
+  "task_id": {
+    "path": "penguinharness-benchmark-gdpevo-essential-financial-control-train/tasks/train_tasks"
+  },
+  "source": null,
+  "task_checksum": "f65e78db8648a277b5f7b89d07d17a572f73c2cd2997e9bf532218641eec749c",
+  "config": {
+    "task": {
+      "path": "penguinharness-benchmark-gdpevo-essential-financial-control-train/tasks/train_tasks",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    "trial_name": "train_tasks__tqRyzV5",
+    "trials_dir": "<host-path>/financial-control-train-3",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": 2.5,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "penguin_agent:PenguinAgent",
+      "import_path": null,
+      "model_name": "custom/cn:deepseek-v4.1-flash",
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<proxy-host>"
+      ],
+      "kwargs": {
+        "thinking": "max",
+        "penguin_version": "0.2.20",
+        "max_turns": -1,
+        "run_timeout": "task",
+        "install_bundle": "<host-path>/penguin-cli-0.2.20-node-24.18.0-linux-x86_64.tar.gz",
+        "agent_state_tar": "<host-path>/train-state-financial-control.tar.gz"
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "95c4dbb2-ba7a-45de-a63f-f192ec719654",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "penguin",
+    "version": "0.2.20",
+    "model_info": {
+      "name": "cn:deepseek-v4.1-flash",
+      "provider": "custom"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 1318642,
+    "n_cache_tokens": 1195136,
+    "n_output_tokens": 41314,
+    "cost_usd": null,
+    "model_usage": {
+      "custom/cn:deepseek-v4.1-flash": {
+        "n_input_tokens": 1318642,
+        "n_cache_tokens": 1195136,
+        "n_output_tokens": 41314,
+        "cost_usd": null
+      }
+    },
+    "rollout_details": null,
+    "metadata": {
+      "penguin_version": "0.2.20",
+      "provider": "custom",
+      "model_id": "cn:deepseek-v4.1-flash",
+      "thinking": "max",
+      "run_timeout_sec": 21600,
+      "max_turns": -1,
+      "time_budget_note": null,
+      "harbor_agent_timeout_sec": 21810.0,
+      "pricing_usd_per_1m": null,
+      "agent_state": "custom",
+      "install": "bundle",
+      "host_redacted_files": 0,
+      "session_id": "session-2026-12-14-10-07-24-7b917789",
+      "run_status": "completed",
+      "max_turns_reached": false,
+      "wall_seconds": 664.704,
+      "exit_code": 0,
+      "timed_out": false,
+      "server_ready": true,
+      "status": "completed",
+      "n_sessions": 4,
+      "requests": 104,
+      "cost_complete": false,
+      "cost_priced_usd": 0,
+      "cost_source": "penguin cost --by session (catalog list price, off-peak tiering)"
+    }
+  },
+  "verifier_result": {
+    "rewards": {}
+  },
+  "verifier_environment_mode": "shared",
+  "exception_info": null,
+  "started_at": "2026-12-14T10:06:25.538857Z",
+  "finished_at": "2026-12-14T10:18:48.478397Z",
+  "environment_setup": {
+    "started_at": "2026-12-14T10:06:25.568821Z",
+    "finished_at": "2026-12-14T10:06:29.175349Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-14T10:06:29.175404Z",
+    "finished_at": "2026-12-14T10:06:52.942100Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-14T10:06:52.942514Z",
+    "finished_at": "2026-12-14T10:18:32.576367Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-14T10:18:33.187180Z",
+    "finished_at": "2026-12-14T10:18:35.984751Z"
+  },
+  "step_results": null
+}

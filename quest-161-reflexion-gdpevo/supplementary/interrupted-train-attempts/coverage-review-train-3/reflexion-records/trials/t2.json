@@ -1,0 +1,19 @@
+{
+  "trial": 2,
+  "state_version": 2,
+  "skill_version": "2026.12.14.2",
+  "snapshot_path": "/app/submission/reflexion-records/snapshots/v2.tar.gz",
+  "buffer_digest": "2cb1777f372ac8d5ed28982e784e0841950c7e41e2d1fb66649a4c532350fe32",
+  "state_digest": "20a327c4dcc64439a8a89a8ff614eede577b89e4c6bf3a5dada21a2849a9d86c",
+  "buffer_written": {
+    "from_trial": 1,
+    "written_at": "2026-12-14T10:20:08Z",
+    "buffer_sha256_before": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+    "buffer_sha256_after": "2cb1777f372ac8d5ed28982e784e0841950c7e41e2d1fb66649a4c532350fe32",
+    "added_section": "## Trial 1 (2026-12-14T10:20:08Z)",
+    "dropped_sections": [],
+    "state_version": 2,
+    "snapshot_path": "/app/submission/reflexion-records/snapshots/v2.tar.gz"
+  },
+  "buffer_read": null
+}

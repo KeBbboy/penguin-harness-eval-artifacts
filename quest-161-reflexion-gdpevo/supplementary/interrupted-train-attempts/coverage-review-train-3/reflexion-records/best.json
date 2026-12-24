@@ -1,0 +1,90 @@
+{
+  "best_trial": 1,
+  "best_score": 88.41992,
+  "h0_trial1_score": 88.41992,
+  "delta_vs_trial1": 0.0,
+  "state_version": 1,
+  "skill_version": "2026.12.14.1",
+  "snapshot_path": "/app/submission/reflexion-records/snapshots/v1.tar.gz",
+  "reflections_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+  "skill_md_sha256": "9610ab9ce7e737a6d7271c822c5c274162643a263be48d19a15b3398cd8c0c7f",
+  "trials": [
+    {
+      "trial": 1,
+      "state_version": 1,
+      "mean_score": 88.41992,
+      "task_scores": {
+        "train_001": 91.6667,
+        "train_002": 75.0,
+        "train_003": 91.6667,
+        "train_004": 90.9091,
+        "train_005": 92.8571
+      },
+      "buffer_digest": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+      "buffer_written": null,
+      "buffer_read": {
+        "recorded_at": "2026-12-14T10:18:26Z",
+        "since_ts": "2026-12-14T10:07:51Z",
+        "all_sessions_read": true,
+        "any_session_read": true,
+        "sessions": [
+          {
+            "session_id": "session-2026-12-14-10-07-57-d17b777f",
+            "trace_file": "/opt/penguin-bench/home/projects/default_project/agents/target_agent/traces/2026-12-14/session-2026-12-14-10-07-57-d17b777f_001.jsonl",
+            "started_at": "2026-12-14T10:07:57.511Z",
+            "buffer_read": {
+              "line_number": 14,
+              "timestamp": "2026-12-14T10:08:07.495Z",
+              "tool_call_id": "chatcmpl-tool-91ec578e74a78eba",
+              "before_substantive_action": true
+            }
+          },
+          {
+            "session_id": "session-2026-12-14-10-08-39-cea2ef65",
+            "trace_file": "/opt/penguin-bench/home/projects/default_project/agents/target_agent/traces/2026-12-14/session-2026-12-14-10-08-39-cea2ef65_001.jsonl",
+            "started_at": "2026-12-14T10:08:39.109Z",
+            "buffer_read": {
+              "line_number": 20,
+              "timestamp": "2026-12-14T10:09:47.782Z",
+              "tool_call_id": "call_01_ET_BArkSQrmMOf9Vo9SijWi1553",
+              "before_substantive_action": true
+            }
+          },
+          {
+            "session_id": "session-2026-12-14-10-10-24-6d7a7400",
+            "trace_file": "/opt/penguin-bench/home/projects/default_project/agents/target_agent/traces/2026-12-14/session-2026-12-14-10-10-24-6d7a7400_001.jsonl",
+            "started_at": "2026-12-14T10:10:24.909Z",
+            "buffer_read": {
+              "line_number": 12,
+              "timestamp": "2026-12-14T10:10:31.088Z",
+              "tool_call_id": "call_3dc68aaceb9942d08f063d0a",
+              "before_substantive_action": true
+            }
+          },
+          {
+            "session_id": "session-2026-12-14-10-13-01-0d47fb02",
+            "trace_file": "/opt/penguin-bench/home/projects/default_project/agents/target_agent/traces/2026-12-14/session-2026-12-14-10-13-01-0d47fb02_001.jsonl",
+            "started_at": "2026-12-14T10:13:01.682Z",
+            "buffer_read": {
+              "line_number": 12,
+              "timestamp": "2026-12-14T10:13:06.159Z",
+              "tool_call_id": "call_01_ET_AM6ryhMnFrEOxqOrK85O0067",
+              "before_substantive_action": true
+            }
+          },
+          {
+            "session_id": "session-2026-12-14-10-15-20-775b4217",
+            "trace_file": "/opt/penguin-bench/home/projects/default_project/agents/target_agent/traces/2026-12-14/session-2026-12-14-10-15-20-775b4217_001.jsonl",
+            "started_at": "2026-12-14T10:15:20.505Z",
+            "buffer_read": {
+              "line_number": 16,
+              "timestamp": "2026-12-14T10:15:39.862Z",
+              "tool_call_id": "call_01_ET_eBOC64Pfx4jvTH2NCVpS0435",
+              "before_substantive_action": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
