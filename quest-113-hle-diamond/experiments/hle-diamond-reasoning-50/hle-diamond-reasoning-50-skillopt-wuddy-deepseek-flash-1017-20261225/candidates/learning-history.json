@@ -1,0 +1,375 @@
+{
+  "method": "skillopt",
+  "toolkit_version": "skillopt-rsi-toolkit@0.2.0",
+  "selection_source": "train_all",
+  "selection_metric": "fixed_25_accuracy_pct",
+  "acceptance_rule": "strict_improvement_only_tie_retains_current",
+  "epochs": 4,
+  "edit_schedule": [
+    4,
+    3,
+    2,
+    2
+  ],
+  "started_at": "2026-12-24T09:51:58Z",
+  "steps": [
+    {
+      "step": 0,
+      "native_stage": "S0",
+      "epoch": 0,
+      "role": "selection_init",
+      "job_name": "train-s0",
+      "tar_path": "<PLAN_A_WORK_ROOT>/states/state-s0.tar.gz",
+      "tar_sha256": "70b04187be904a703149c2a1d2b07e24edf8a0fa17f7ebe79547c38f7e5a6924",
+      "skill_sha256": "1f4510bc14a32e0997debf51c5f67db38b2b9926959361570ecfa02c3c8d97c9",
+      "candidate_score_pct": 68.0,
+      "retained_score_pct": 68.0,
+      "decision": "init_current_and_best",
+      "audit": {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/train/train-s0",
+        "n_total": 25,
+        "n_correct": 17,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 68.0,
+        "valid_score_pct": 68.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 24,
+        "n_skill_read_first_action": 23,
+        "tokens": {
+          "input": 9345271,
+          "cache": 8880640,
+          "output": 522831
+        }
+      }
+    },
+    {
+      "step": 1,
+      "native_stage": "E1_fast",
+      "epoch": 1,
+      "role": "selection",
+      "edit_budget": 4,
+      "n_applied_edits": 4,
+      "job_name": "train-epoch-1",
+      "tar_path": "<PLAN_A_WORK_ROOT>/states/state-epoch-1.tar.gz",
+      "tar_sha256": "49c2dfda65acc87317b9eae6f657add535c91bf170da112b872af9e428b765a3",
+      "skill_sha256": "69459a1c1000f6bc18fecc8b87415e094348c7d4681b89b9350536c325729334",
+      "candidate_score_pct": 60.0,
+      "retained_score_pct": 68.0,
+      "best_score_pct": 68.0,
+      "decision": "rejected_regression",
+      "audit": {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/train/train-epoch-1",
+        "n_total": 25,
+        "n_correct": 15,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 60.0,
+        "valid_score_pct": 60.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 24,
+        "n_skill_read_first_action": 24,
+        "tokens": {
+          "input": 11381094,
+          "cache": 10800256,
+          "output": 661873
+        }
+      }
+    },
+    {
+      "step": 2,
+      "native_stage": "E2_fast",
+      "epoch": 2,
+      "role": "selection",
+      "edit_budget": 3,
+      "n_applied_edits": 2,
+      "job_name": "train-epoch-2",
+      "tar_path": "<PLAN_A_WORK_ROOT>/states/state-epoch-2.tar.gz",
+      "tar_sha256": "76a69c367e78fdc8d00b0395081cb959994e9fc0e8a2a5a9d81fc8b33ba5df3e",
+      "skill_sha256": "dbf35f17105dd6da94b431ea768e3a87e3c38ed3fc2068787ea400535b1ad4e7",
+      "candidate_score_pct": 52.0,
+      "retained_score_pct": 68.0,
+      "best_score_pct": 68.0,
+      "decision": "rejected_regression",
+      "audit": {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/train/train-epoch-2",
+        "n_total": 25,
+        "n_correct": 13,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 52.0,
+        "valid_score_pct": 52.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 22,
+        "n_skill_read_first_action": 22,
+        "tokens": {
+          "input": 9577953,
+          "cache": 8951680,
+          "output": 570996
+        }
+      }
+    },
+    {
+      "step": 3,
+      "native_stage": "E2_slow",
+      "epoch": 2,
+      "role": "slow_selection",
+      "job_name": "train-slow-epoch-2",
+      "tar_path": "<PLAN_A_WORK_ROOT>/states/state-slow-epoch-2.tar.gz",
+      "tar_sha256": "55633757552382ad358392727d2d979b82193e15f5870a03268fbf3170444a9a",
+      "skill_sha256": "25524cc83714d33283d5a37fdc83889645e4f6c7255c2bfa05c872397eff1d57",
+      "candidate_score_pct": 60.0,
+      "retained_score_pct": 68.0,
+      "best_score_pct": 68.0,
+      "decision": "rejected_regression",
+      "audit": {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/train/train-slow-epoch-2",
+        "n_total": 25,
+        "n_correct": 15,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 60.0,
+        "valid_score_pct": 60.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 25,
+        "n_skill_read_first_action": 25,
+        "tokens": {
+          "input": 6411638,
+          "cache": 5911424,
+          "output": 390373
+        }
+      }
+    },
+    {
+      "step": 4,
+      "native_stage": "E3_fast",
+      "epoch": 3,
+      "role": "selection",
+      "edit_budget": 2,
+      "n_applied_edits": 1,
+      "job_name": "train-epoch-3",
+      "tar_path": "<PLAN_A_WORK_ROOT>/states/state-epoch-3.tar.gz",
+      "tar_sha256": "95ffe8e0222d7cde060d94a876be8be867e6fdd71c593d1f92d5ffa4499370ff",
+      "skill_sha256": "cf514148910d89ad85b4a6a5cf3787b81619b74d517912d928c7f8d98f33ae28",
+      "candidate_score_pct": 64.0,
+      "retained_score_pct": 68.0,
+      "best_score_pct": 68.0,
+      "decision": "rejected_regression",
+      "audit": {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/train/train-epoch-3",
+        "n_total": 25,
+        "n_correct": 16,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 64.0,
+        "valid_score_pct": 64.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 23,
+        "n_skill_read_first_action": 23,
+        "tokens": {
+          "input": 11351714,
+          "cache": 10944891,
+          "output": 387739
+        }
+      }
+    },
+    {
+      "step": 5,
+      "native_stage": "E3_slow",
+      "epoch": 3,
+      "role": "slow_selection",
+      "job_name": "train-slow-epoch-3",
+      "tar_path": "<PLAN_A_WORK_ROOT>/states/state-slow-epoch-3.tar.gz",
+      "tar_sha256": "b88ddcd60eedf412c1c1b3d688c74186da093d84670dce46a66da11af5809019",
+      "skill_sha256": "1abd4e1d92fdcda459c635dcdffc9513090628fd5b3fad9c2d32bbde031cfe57",
+      "candidate_score_pct": 52.0,
+      "retained_score_pct": 68.0,
+      "best_score_pct": 68.0,
+      "decision": "rejected_regression",
+      "audit": {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/train/train-slow-epoch-3",
+        "n_total": 25,
+        "n_correct": 13,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 52.0,
+        "valid_score_pct": 52.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 20,
+        "n_skill_read_first_action": 19,
+        "tokens": {
+          "input": 5427082,
+          "cache": 5051136,
+          "output": 309459
+        }
+      }
+    },
+    {
+      "step": 6,
+      "native_stage": "E4_fast",
+      "epoch": 4,
+      "role": "selection",
+      "edit_budget": 2,
+      "n_applied_edits": 2,
+      "job_name": "train-epoch-4",
+      "tar_path": "<PLAN_A_WORK_ROOT>/states/state-epoch-4.tar.gz",
+      "tar_sha256": "d44ac5820cb22b445881a65193242cdc87fcc7fea6eb77cb100c7c117abf398d",
+      "skill_sha256": "412eb15452065635519ca02839b24b552df53155a9760d29f304650f61392961",
+      "candidate_score_pct": 64.0,
+      "retained_score_pct": 68.0,
+      "best_score_pct": 68.0,
+      "decision": "rejected_regression",
+      "audit": {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/train/train-epoch-4",
+        "n_total": 25,
+        "n_correct": 16,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 64.0,
+        "valid_score_pct": 64.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 22,
+        "n_skill_read_first_action": 22,
+        "tokens": {
+          "input": 7241298,
+          "cache": 6834944,
+          "output": 469140
+        }
+      }
+    }
+  ],
+  "train_finished_at": "2026-12-25T12:20:40Z",
+  "frozen": {
+    "frozen_at": "2026-12-25T12:20:40Z",
+    "best_label": "S0",
+    "best_train_fixed_score_pct": 68.0,
+    "source_tar": "<PLAN_A_WORK_ROOT>/states/state-s0.tar.gz",
+    "frozen_tar": "<PLAN_A_WORK_ROOT>/states/frozen-state.tar.gz",
+    "frozen_tar_sha256": "1c263210cdd827a1a386cfd3640f767bbb6ede3a792be93428b1d6f9fe289f90",
+    "skill_sha256": "1f4510bc14a32e0997debf51c5f67db38b2b9926959361570ecfa02c3c8d97c9",
+    "baseline_tar": "<PLAN_A_WORK_ROOT>/states/baseline-state.tar.gz",
+    "baseline_tar_sha256": "8951d90ce308beae30b4256783d12e73572d4e2221b339ec55c293fd206a4d92"
+  },
+  "test_finished_at": "2026-12-25T17:43:53Z",
+  "test_summary": {
+    "baseline": [
+      {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/test/test-baseline-1",
+        "n_total": 25,
+        "n_correct": 15,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 60.0,
+        "valid_score_pct": 60.0,
+        "n_skill_listed": 0,
+        "n_skill_read": 0,
+        "n_skill_read_first_action": 0,
+        "tokens": {
+          "input": 10226269,
+          "cache": 9930880,
+          "output": 534636
+        }
+      },
+      {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/test/test-baseline-2",
+        "n_total": 25,
+        "n_correct": 14,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 56.0,
+        "valid_score_pct": 56.0,
+        "n_skill_listed": 0,
+        "n_skill_read": 0,
+        "n_skill_read_first_action": 0,
+        "tokens": {
+          "input": 8622126,
+          "cache": 8296444,
+          "output": 452497
+        }
+      },
+      {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/test/test-baseline-3",
+        "n_total": 25,
+        "n_correct": 17,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 68.0,
+        "valid_score_pct": 68.0,
+        "n_skill_listed": 0,
+        "n_skill_read": 0,
+        "n_skill_read_first_action": 0,
+        "tokens": {
+          "input": 4626311,
+          "cache": 4280960,
+          "output": 545026
+        }
+      }
+    ],
+    "evolved": [
+      {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/test/test-evolved-1",
+        "n_total": 25,
+        "n_correct": 18,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 72.0,
+        "valid_score_pct": 72.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 22,
+        "n_skill_read_first_action": 22,
+        "tokens": {
+          "input": 10477590,
+          "cache": 10195068,
+          "output": 557142
+        }
+      },
+      {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/test/test-evolved-2",
+        "n_total": 25,
+        "n_correct": 18,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 72.0,
+        "valid_score_pct": 72.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 24,
+        "n_skill_read_first_action": 24,
+        "tokens": {
+          "input": 8292789,
+          "cache": 7918720,
+          "output": 463059
+        }
+      },
+      {
+        "job_dir": "<PLAN_A_WORK_ROOT>/runs/test/test-evolved-3",
+        "n_total": 25,
+        "n_correct": 17,
+        "n_valid": 25,
+        "n_timeout": 0,
+        "n_grading_error": 0,
+        "fixed_score_pct": 68.0,
+        "valid_score_pct": 68.0,
+        "n_skill_listed": 25,
+        "n_skill_read": 23,
+        "n_skill_read_first_action": 23,
+        "tokens": {
+          "input": 6163981,
+          "cache": 5721472,
+          "output": 423100
+        }
+      }
+    ]
+  }
+}
