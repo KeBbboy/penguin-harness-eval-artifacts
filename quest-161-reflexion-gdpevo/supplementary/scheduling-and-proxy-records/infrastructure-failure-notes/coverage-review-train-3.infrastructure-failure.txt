@@ -1,0 +1,1 @@
+Paused per coordinator #37 sequential Wuddy schedule (stopped mid-Trial-2; will rerun cleanly on via queuing proxy)

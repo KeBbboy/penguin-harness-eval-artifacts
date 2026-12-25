@@ -1,0 +1,2 @@
+Models:
+* custom  cn:deepseek-v4.1-flash  vision=Y  client_type=openai-chat  api_key=<configured>  base_url=http://<DOCKER_BRIDGE_HOST>:17864/v1

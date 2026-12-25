@@ -1,0 +1,80 @@
+wuddy_queued_proxy listening on <DOCKER_BRIDGE_HOST>:17864,127.0.0.1:17864 -> http://127.0.0.1:7863 (max_in_flight=2, max_retry_wait=660.0s)
+[retry] POST /v1/chat/completions upstream_status=503 attempt=1 sleep=1.01s elapsed_ms=1 queued=2
+[retry] POST /v1/chat/completions upstream_status=503 attempt=1 sleep=1.10s elapsed_ms=1 queued=1
+[retry] POST /v1/chat/completions upstream_status=503 attempt=1 sleep=0.99s elapsed_ms=1 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=1 sleep=0.98s elapsed_ms=1 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=2 sleep=1.56s elapsed_ms=985 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=2 sleep=1.62s elapsed_ms=996 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=2 sleep=1.48s elapsed_ms=1012 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=2 sleep=1.33s elapsed_ms=1101 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=3 sleep=2.10s elapsed_ms=2439 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=3 sleep=2.25s elapsed_ms=2491 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=3 sleep=2.46s elapsed_ms=2547 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=3 sleep=2.51s elapsed_ms=2620 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=4 sleep=3.29s elapsed_ms=4543 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=4 sleep=3.42s elapsed_ms=4747 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=4 sleep=3.59s elapsed_ms=5135 queued=0
+[ok] POST /v1/chat/completions status=200 attempts=4 elapsed_ms=6839 in_flight=1/2
+[retry] POST /v1/chat/completions upstream_status=503 attempt=5 sleep=5.34s elapsed_ms=7833 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=5 sleep=4.41s elapsed_ms=8166 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=5 sleep=4.34s elapsed_ms=8730 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=6 sleep=7.50s elapsed_ms=12585 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=6 sleep=7.90s elapsed_ms=13075 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=6 sleep=8.37s elapsed_ms=13172 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=7 sleep=11.22s elapsed_ms=20096 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=7 sleep=12.72s elapsed_ms=20976 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=7 sleep=11.97s elapsed_ms=21541 queued=0
+[ok] POST /v1/chat/completions status=200 attempts=8 elapsed_ms=32860 in_flight=1/2
+[retry] POST /v1/chat/completions upstream_status=503 attempt=8 sleep=16.65s elapsed_ms=33517 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=8 sleep=19.04s elapsed_ms=33698 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=9 sleep=22.92s elapsed_ms=50172 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=9 sleep=17.85s elapsed_ms=52744 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=10 sleep=20.48s elapsed_ms=70608 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=10 sleep=21.42s elapsed_ms=73096 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=11 sleep=20.91s elapsed_ms=91100 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=11 sleep=17.35s elapsed_ms=94520 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=12 sleep=19.99s elapsed_ms=112010 queued=0
+[ok] POST /v1/chat/completions status=200 attempts=12 elapsed_ms=112686 in_flight=1/2
+[retry] POST /v1/chat/completions upstream_status=503 attempt=13 sleep=21.41s elapsed_ms=132006 queued=0
+[retry] POST /v1/chat/completions upstream_status=503 attempt=14 sleep=22.35s elapsed_ms=153430 queued=0
+[ok] POST /v1/chat/completions status=200 attempts=15 elapsed_ms=177105 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1007 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1053 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=5151 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=4097 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1475 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1895 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=2066 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=908 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=2150 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=865 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=874 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1345 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1097 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=2301 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1349 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1179 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=962 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1186 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=2389 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=855 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=3186 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1432 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1563 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1436 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1379 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1037 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1229 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=4009 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1108 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=2106 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1712 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1260 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=4217 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1439 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=5590 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1631 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1089 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=3841 in_flight=1/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=1936 in_flight=2/2
+[ok] POST /v1/chat/completions status=200 attempts=1 elapsed_ms=2629 in_flight=1/2

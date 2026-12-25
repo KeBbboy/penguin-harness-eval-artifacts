@@ -1,0 +1,484 @@
+{
+  "quest": "Prism-Shadow/penguin-harness-community#161",
+  "benchmark_pr": "Prism-Shadow/penguin-harness-benchmark#80",
+  "proxy_cutover_timeline_utc": [
+    {
+      "timestamp_utc": "2026-12-14T09:27:36.022362Z",
+      "event": "raw_tcp_bridge_started",
+      "listen": "<DOCKER_BRIDGE_HOST>:17863",
+      "target": "127.0.0.1:7863",
+      "script": "proxy/wuddy_bridge.py",
+      "queuing_or_retry": "none (raw bidirectional TCP pipe; containers hit PenguinHarness 0.2.20 built-in 6-retry cap on upstream HTTP 503)"
+    },
+    {
+      "timestamp_utc": "2026-12-14T10:10:47Z..2026-12-14T10:18:48Z",
+      "event": "concurrent_17863_http_503_cascade",
+      "details": "Concurrent multi-quest Harbor jobs on raw :17863 saturated the 3-account upstream pool, causing repeated 6-retry HTTP 503 aborts: q160 service-ticket-resolution-train-v1-retry-2 (10:10:47Z), q160 financial-control-train-v1-retry-2 (10:11:01Z), q161 service-ticket-resolution-train-3 (10:14:39Z), q160 service-ticket-resolution-train-v3 (10:16:55Z), and q161 financial-control-train-3 (10:18:48Z). q161 service-ticket-resolution-train-4 was launched at 10:15:41Z (before the queuing proxy existed) and therefore also baked raw :17863."
+    },
+    {
+      "timestamp_utc": "2026-12-14T10:21:38.491700Z",
+      "event": "queuing_proxy_started_on_new_port_17864",
+      "listen": "<DOCKER_BRIDGE_HOST>:17864",
+      "target": "http://127.0.0.1:7863",
+      "script": "proxy/wuddy_queued_proxy.py",
+      "config": {
+        "max_in_flight": 2,
+        "base_backoff_s": 1.0,
+        "max_backoff_s": 20.0,
+        "max_retry_wait_s": 660.0
+      },
+      "observed_startup_503_bursts": "queued_proxy.log lines 2-40 record immediate upstream 503 windows requiring 8, 12, and 15 attempts (32.9s, 112.7s, and 177.1s elapsed) to succeed—more than 2x PenguinHarness's 6-retry limit."
+    },
+    {
+      "timestamp_utc": "2026-12-14T10:24:19.473603Z..2026-12-14T10:24:20.009672Z",
+      "event": "simultaneous_host_wide_drain_of_remaining_17863_containers",
+      "window_seconds": 0.536,
+      "terminated_jobs": [
+        {
+          "job": "q160-dgm/.../coverage-review-train-v1-retry-2",
+          "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+          "stopped_at": "2026-12-14T10:24:19.473603Z"
+        },
+        {
+          "job": "q161-reflexion/.../coverage-review-train-3",
+          "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+          "stopped_at": "2026-12-14T10:24:19.969300Z"
+        },
+        {
+          "job": "q161-reflexion/.../service-ticket-resolution-train-4",
+          "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+          "stopped_at": "2026-12-14T10:24:20.009672Z"
+        }
+      ],
+      "why_running_containers_could_not_finish": [
+        "Harbor writes base_url into /opt/penguin-bench/home/projects/default_project/.project_config.toml during agent_setup before starting penguin-server, so already-running :17863 containers could not hot-switch to :17864.",
+        "Leaving :17863 containers alive bypassed :17864's max_in_flight=2 semaphore and kept sending unqueued requests directly into the shared upstream account pool.",
+        "Upstream 503 windows at 10:21Z-10:24Z required 12-15 retries (112.7s-177.1s), whereas raw :17863 containers abort at attempt=6; waiting for ~2 remaining rounds of coverage-review-train-3 and ~2.6 rounds of service-ticket-resolution-train-4 risked mid-run 6-retry truncation."
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-14T10:51:29.247093Z..2026-12-14T12:16:10.217230Z",
+      "event": "clean_17864_two_lane_serial_schedule",
+      "details": "All post-cutover q161 runs used http://<DOCKER_BRIDGE_HOST>:17864/v1 in two serial lanes matching max_in_flight=2: Lane A ran coverage-review-train-4 (10:51:29Z-11:22:06Z) followed 17s later by financial-control-train-4 (11:22:23Z-12:16:10Z) and financial-control-baseline-1 (12:16:46Z-12:42:27Z); Lane B ran service-ticket-resolution-train-5 (10:51:34Z-11:30:38Z) followed by service-ticket-resolution Test jobs one at a time (11:31:20Z -> 11:51:20Z -> 11:51:24Z -> 12:13:28Z -> 12:13:33Z)."
+    }
+  ],
+  "intermediate_state_visible_at_102420Z_stop": {
+    "service-ticket-resolution-train-4": {
+      "started_at": "2026-12-14T10:15:41.371633",
+      "stopped_at": "2026-12-14T10:24:20.009672Z",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "current_trial": 1,
+      "draft_answers_written": [
+        "train_002.json",
+        "train_003.json"
+      ],
+      "judge_called": false,
+      "visible_scores": null,
+      "reflection_written": false,
+      "active_reflections_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+      "t1_record": {
+        "trial": 1,
+        "state_version": 1,
+        "skill_version": "2026.12.14.1",
+        "snapshot_path": "/app/submission/reflexion-records/snapshots/v1.tar.gz",
+        "buffer_digest": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+        "state_digest": "2fe465ec39e9ca1eb80338956c05c106abb39874c6e38b9217dcbc62f7980c95",
+        "buffer_written": null,
+        "buffer_read": null
+      }
+    },
+    "coverage-review-train-3": {
+      "started_at": "2026-12-14T10:06:14.131969",
+      "stopped_at": "2026-12-14T10:24:19.969300Z",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "current_trial": 2,
+      "trial_1_judged_at": "2026-12-14T10:18:11Z",
+      "trial_1_state": "v1 (empty H_0 seed, 58 B, 79e6b9e2..., zero reflections)",
+      "trial_1_mean_score": 88.41992,
+      "trial_1_task_scores": {
+        "train_001": 91.6667,
+        "train_002": 75.0,
+        "train_003": 91.6667,
+        "train_004": 90.9091,
+        "train_005": 92.8571
+      },
+      "v2_written_at": "2026-12-14T10:20:08Z",
+      "v2_sha256": "2cb1777f372ac8d5ed28982e784e0841950c7e41e2d1fb66649a4c532350fe32",
+      "trial_2_answers_or_scores_at_stop": null,
+      "visible_reflection_delta_v2_vs_v1": null,
+      "t2_record_at_stop": {
+        "trial": 2,
+        "state_version": 2,
+        "skill_version": "2026.12.14.2",
+        "snapshot_path": "/app/submission/reflexion-records/snapshots/v2.tar.gz",
+        "buffer_digest": "2cb1777f372ac8d5ed28982e784e0841950c7e41e2d1fb66649a4c532350fe32",
+        "state_digest": "20a327c4dcc64439a8a89a8ff614eede577b89e4c6bf3a5dada21a2849a9d86c",
+        "buffer_written": {
+          "from_trial": 1,
+          "written_at": "2026-12-14T10:20:08Z",
+          "buffer_sha256_before": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+          "buffer_sha256_after": "2cb1777f372ac8d5ed28982e784e0841950c7e41e2d1fb66649a4c532350fe32",
+          "added_section": "## Trial 1 (2026-12-14T10:20:08Z)",
+          "dropped_sections": [],
+          "state_version": 2,
+          "snapshot_path": "/app/submission/reflexion-records/snapshots/v2.tar.gz"
+        },
+        "buffer_read": null
+      }
+    },
+    "retained_coverage_review_train_4_outcome": {
+      "started_at": "2026-12-14T10:51:29.247093",
+      "finished_at": "2026-12-14T11:22:06.250305",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "trial_scores": [
+        {
+          "trial": 1,
+          "state_version": 1,
+          "mean_score": 93.41992
+        },
+        {
+          "trial": 2,
+          "state_version": 2,
+          "mean_score": 93.41992
+        },
+        {
+          "trial": 3,
+          "state_version": 3,
+          "mean_score": 91.75326
+        }
+      ],
+      "selected_trial": 1,
+      "selected_state": "v1 (empty H_0 seed, 58 B, byte-identical to baseline-state.tar.gz)",
+      "selected_reflections_sha256": "79e6b9e2c65cd8ecca83bb5ff5087e9779aab93900a2b20a5db4eb6bfe9b7f4b",
+      "paired_test_delta_vs_baseline": -0.33,
+      "cherry_picking_assessment": "Restarting coverage-review on :17864 ran once, tied v1 == v2 (93.4199 == 93.4199 > 91.7533), and froze the 58-byte empty H_0 seed (79e6b9e2...), giving Reflexion zero non-empty memory and a -0.33 Test delta explicitly excluded from memory attribution."
+    }
+  },
+  "host_jobs_20261214_0944Z_to_1320Z": [
+    {
+      "started_at": "2026-12-14T09:44:45.365275",
+      "finished_at": "2026-12-14T09:45:58.545577",
+      "job_Finished_field_in_top_result_json": "2026-12-14T09:45:58.545577",
+      "quest": "q113-hle",
+      "job_path": "q113-hle/runs/smoke/smoke-mc-1",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T09:46:30.290872",
+      "finished_at": "2026-12-14T10:13:00.975356Z",
+      "job_Finished_field_in_top_result_json": null,
+      "quest": "q113-hle",
+      "job_path": "q113-hle/runs/archive/train-baseline-preproxy",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [
+        "CancelledError",
+        "RewardFileNotFoundError"
+      ],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T09:47:36.031880",
+      "finished_at": "2026-12-14T09:57:38.364879",
+      "job_Finished_field_in_top_result_json": "2026-12-14T09:57:38.364879",
+      "quest": "q160-dgm",
+      "job_path": "q160-dgm/runs/coverage-review/jobs_503_aborted/coverage-review-train-v1",
+      "baked_base_url": null,
+      "exception_types": [
+        "EnvironmentStartTimeoutError"
+      ],
+      "infrastructure_note_summary": "exception_info: {'exception_type': 'EnvironmentStartTimeoutError', 'exception_message': 'Environment start timed out after 600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\\n  File \"<HOST_HOME>/.local/share/uv/pytho"
+    },
+    {
+      "started_at": "2026-12-14T09:47:40.828996",
+      "finished_at": "2026-12-14T09:57:42.222487",
+      "job_Finished_field_in_top_result_json": "2026-12-14T09:57:42.222487",
+      "quest": "q160-dgm",
+      "job_path": "q160-dgm/runs/service-ticket-resolution/jobs_503_aborted/service-ticket-resolution-train-v1",
+      "baked_base_url": null,
+      "exception_types": [
+        "EnvironmentStartTimeoutError"
+      ],
+      "infrastructure_note_summary": "exception_info: {'exception_type': 'EnvironmentStartTimeoutError', 'exception_message': 'Environment start timed out after 600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\\n  File \"<HOST_HOME>/.local/share/uv/pytho"
+    },
+    {
+      "started_at": "2026-12-14T09:47:57.459974",
+      "finished_at": "2026-12-14T09:57:59.092824",
+      "job_Finished_field_in_top_result_json": "2026-12-14T09:57:59.092824",
+      "quest": "q160-dgm",
+      "job_path": "q160-dgm/runs/financial-control/jobs_503_aborted/financial-control-train-v1",
+      "baked_base_url": null,
+      "exception_types": [
+        "EnvironmentStartTimeoutError"
+      ],
+      "infrastructure_note_summary": "exception_info: {'exception_type': 'EnvironmentStartTimeoutError', 'exception_message': 'Environment start timed out after 600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\\n  File \"<HOST_HOME>/.local/share/uv/pytho"
+    },
+    {
+      "started_at": "2026-12-14T09:48:48.342614",
+      "finished_at": "2026-12-14T09:58:50.443901",
+      "job_Finished_field_in_top_result_json": "2026-12-14T09:58:50.443901",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/financial-control/jobs/financial-control-train-1",
+      "baked_base_url": null,
+      "exception_types": [
+        "EnvironmentStartTimeoutError"
+      ],
+      "infrastructure_note_summary": "EnvironmentStartTimeoutError during cold Docker image build (10m02s, agent never started)"
+    },
+    {
+      "started_at": "2026-12-14T09:48:48.346136",
+      "finished_at": "2026-12-14T09:58:50.837936",
+      "job_Finished_field_in_top_result_json": "2026-12-14T09:58:50.837936",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/coverage-review/jobs/coverage-review-train-1",
+      "baked_base_url": null,
+      "exception_types": [
+        "EnvironmentStartTimeoutError"
+      ],
+      "infrastructure_note_summary": "EnvironmentStartTimeoutError during cold Docker image build (10m02s, agent never started)"
+    },
+    {
+      "started_at": "2026-12-14T09:48:48.363354",
+      "finished_at": "2026-12-14T09:58:50.405113",
+      "job_Finished_field_in_top_result_json": "2026-12-14T09:58:50.405113",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/jobs/service-ticket-resolution-train-1",
+      "baked_base_url": null,
+      "exception_types": [
+        "EnvironmentStartTimeoutError"
+      ],
+      "infrastructure_note_summary": "EnvironmentStartTimeoutError during cold Docker image build (10m02s, agent never started)"
+    },
+    {
+      "started_at": "2026-12-14T09:57:42.826244",
+      "finished_at": "2026-12-14T10:24:19.473603",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:24:19.473603",
+      "quest": "q160-dgm",
+      "job_path": "q160-dgm/runs/coverage-review/jobs_503_aborted/coverage-review-train-v1-retry-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": "incomplete skill export: skill_status=missing"
+    },
+    {
+      "started_at": "2026-12-14T09:57:46.497446",
+      "finished_at": "2026-12-14T10:10:47.578687",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:10:47.578687",
+      "quest": "q160-dgm",
+      "job_path": "q160-dgm/runs/service-ticket-resolution/jobs_503_aborted/service-ticket-resolution-train-v1-retry-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": "incomplete skill export: skill_status=missing"
+    },
+    {
+      "started_at": "2026-12-14T09:58:03.713993",
+      "finished_at": "2026-12-14T10:11:01.177150",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:11:01.177150",
+      "quest": "q160-dgm",
+      "job_path": "q160-dgm/runs/financial-control/jobs_503_aborted/financial-control-train-v1-retry-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T10:03:36.028319",
+      "finished_at": "2026-12-14T10:05:08.711666",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:05:08.711666",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/coverage-review/jobs/coverage-review-train-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [
+        "NonZeroAgentExitCodeError"
+      ],
+      "infrastructure_note_summary": "Config YAML syntax error in system_config.yaml before server_ready (agent never started)"
+    },
+    {
+      "started_at": "2026-12-14T10:03:41.266484",
+      "finished_at": "2026-12-14T10:05:14.509976",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:05:14.509976",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/jobs/service-ticket-resolution-train-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [
+        "NonZeroAgentExitCodeError"
+      ],
+      "infrastructure_note_summary": "Config YAML syntax error in system_config.yaml before server_ready (agent never started)"
+    },
+    {
+      "started_at": "2026-12-14T10:03:46.802882",
+      "finished_at": "2026-12-14T10:05:22.648735",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:05:22.648735",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/financial-control/jobs/financial-control-train-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [
+        "NonZeroAgentExitCodeError"
+      ],
+      "infrastructure_note_summary": "Config YAML syntax error in system_config.yaml before server_ready (agent never started)"
+    },
+    {
+      "started_at": "2026-12-14T10:06:14.131969",
+      "finished_at": "2026-12-14T10:24:24.028281Z",
+      "job_Finished_field_in_top_result_json": null,
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/coverage-review/jobs/coverage-review-train-3",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [
+        "CancelledError"
+      ],
+      "infrastructure_note_summary": "Paused per coordinator #37 sequential Wuddy schedule (stopped mid-Trial-2; will rerun cleanly on via queuing proxy)"
+    },
+    {
+      "started_at": "2026-12-14T10:06:20.000165",
+      "finished_at": "2026-12-14T10:14:39.469482",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:14:39.469482",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/jobs/service-ticket-resolution-train-3",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": "Upstream Wuddy 503 no_healthy_account exhausted 6 PenguinHarness retries during Trial 1 train_002 (incomplete run, skill missing)"
+    },
+    {
+      "started_at": "2026-12-14T10:06:24.968852",
+      "finished_at": "2026-12-14T10:18:48.487995",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:18:48.487995",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/financial-control/jobs/financial-control-train-3",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": "Upstream Wuddy 503 no_healthy_account exhausted 6 PenguinHarness retries during Trial 1 train_004 (10:18:25Z, incomplete run, skill missing)"
+    },
+    {
+      "started_at": "2026-12-14T10:13:49.140668",
+      "finished_at": "2026-12-14T10:16:55.641989",
+      "job_Finished_field_in_top_result_json": "2026-12-14T10:16:55.641989",
+      "quest": "q160-dgm",
+      "job_path": "q160-dgm/runs/service-ticket-resolution/jobs_503_aborted/service-ticket-resolution-train-v3",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T10:15:41.371633",
+      "finished_at": "2026-12-14T10:24:22.957720Z",
+      "job_Finished_field_in_top_result_json": null,
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/jobs/service-ticket-resolution-train-4",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17863/v1",
+      "exception_types": [
+        "CancelledError"
+      ],
+      "infrastructure_note_summary": "Paused per coordinator #37 sequential Wuddy schedule (stopped mid-Trial-1; will rerun cleanly on via queuing proxy)"
+    },
+    {
+      "started_at": "2026-12-14T10:51:29.247093",
+      "finished_at": "2026-12-14T11:22:06.250305",
+      "job_Finished_field_in_top_result_json": "2026-12-14T11:22:06.250305",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/coverage-review/jobs/coverage-review-train-4",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T10:51:34.542660",
+      "finished_at": "2026-12-14T11:30:38.085254",
+      "job_Finished_field_in_top_result_json": "2026-12-14T11:30:38.085254",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/superseded-rollback-variant/jobs/service-ticket-resolution-train-5",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T11:22:23.281444",
+      "finished_at": "2026-12-14T12:16:10.217230",
+      "job_Finished_field_in_top_result_json": "2026-12-14T12:16:10.217230",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/financial-control/jobs/financial-control-train-4",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T11:31:20.709816",
+      "finished_at": "2026-12-14T11:51:20.208839",
+      "job_Finished_field_in_top_result_json": "2026-12-14T11:51:20.208839",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/jobs/service-ticket-resolution-baseline-1",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T11:51:24.772023",
+      "finished_at": "2026-12-14T12:13:28.985149",
+      "job_Finished_field_in_top_result_json": "2026-12-14T12:13:28.985149",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/superseded-rollback-variant/jobs/service-ticket-resolution-evolved-1",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T12:13:33.686283",
+      "finished_at": "2026-12-14T12:33:16.030380",
+      "job_Finished_field_in_top_result_json": "2026-12-14T12:33:16.030380",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/jobs/service-ticket-resolution-baseline-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T12:16:46.688424",
+      "finished_at": "2026-12-14T12:42:27.596014",
+      "job_Finished_field_in_top_result_json": "2026-12-14T12:42:27.596014",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/financial-control/jobs/financial-control-baseline-1",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T12:33:20.383143",
+      "finished_at": "2026-12-14T12:57:23.075887",
+      "job_Finished_field_in_top_result_json": "2026-12-14T12:57:23.075887",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/superseded-rollback-variant/jobs/service-ticket-resolution-evolved-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T12:42:31.933723",
+      "finished_at": "2026-12-14T12:58:05.093901",
+      "job_Finished_field_in_top_result_json": "2026-12-14T12:58:05.093901",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/financial-control/invalid-playbook-evolved-jobs/financial-control-evolved-1",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T12:57:27.746349",
+      "finished_at": "2026-12-14T13:20:01.873087",
+      "job_Finished_field_in_top_result_json": "2026-12-14T13:20:01.873087",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/service-ticket-resolution/jobs/service-ticket-resolution-baseline-3",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    },
+    {
+      "started_at": "2026-12-14T12:58:09.561989",
+      "finished_at": "2026-12-14T13:16:40.292213",
+      "job_Finished_field_in_top_result_json": "2026-12-14T13:16:40.292213",
+      "quest": "q161-reflexion",
+      "job_path": "q161-reflexion/results/financial-control/jobs/financial-control-baseline-2",
+      "baked_base_url": "http://<DOCKER_BRIDGE_HOST>:17864/v1",
+      "exception_types": [],
+      "infrastructure_note_summary": null
+    }
+  ]
+}
