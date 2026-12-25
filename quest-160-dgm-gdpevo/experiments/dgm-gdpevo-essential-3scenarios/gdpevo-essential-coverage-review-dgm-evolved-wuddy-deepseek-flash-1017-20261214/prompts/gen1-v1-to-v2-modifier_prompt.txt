@@ -1,0 +1,219 @@
+# DGM Modifier Request — Scenario: coverage-review
+
+## Environment Overview (public)
+# Environment access
+
+- Base URL: http://127.0.0.1:9014
+- Service: Northstar Payer Operations (prior authorization, appeals and payment integrity) (GDPevo task_group_014), running in this container; reach it over HTTP only.
+- Credentials: bearer token `pa-review-token-014`: send the header `Authorization: Bearer pa-review-token-014` with every `POST /sql/query` request; the GET endpoints need no authentication.
+
+Allowed endpoints:
+
+GET /
+GET /portal
+GET /api/tables
+GET /api/cases
+GET /api/cases/{case_id}
+GET /api/policies
+GET /api/policies/{policy_id}
+GET /api/documents/{document_id}
+GET /api/rate-schedules
+GET /api/appeals
+
+POST /sql/query
+Content-Type: application/json
+Required headers: Authorization: Bearer pa-review-token-014
+JSON body: {"sql": "<one SELECT or WITH statement, or PRAGMA table_info(<table>); ? marks a parameter>", "params": ["<value for each ?, in order>"]} (sql: string, required; params: optional array, default [], or an object when the statement uses :name parameters)
+Example: curl -s -X POST http://127.0.0.1:9014/sql/query -H 'Content-Type: application/json' -H 'Authorization: Bearer pa-review-token-014' -d '{"sql": "SELECT <columns> FROM <table> WHERE <column> = ?", "params": ["<value>"]}'
+
+## Training feedback
+
+POST /api/judge
+Content-Type: application/json
+JSON body: {"task_id": "train_001", "answer": {...}}
+Task IDs: train_001 through train_005. Returns a normalized score and correctness feedback; no reference answer. Available throughout training.
+
+
+## Parent Archive Record & Lineage
+```yaml
+parent:
+  variant: v1
+  version: 1
+  parent: null
+  generation: 0
+  selection: seed
+  change_summary: initial harness package (H_0)
+  admitted: true
+  score: 94.84848484848484
+  case_scores: &id001
+    train_001: 100.0
+    train_002: 91.66666666666666
+    train_003: 91.66666666666666
+    train_004: 90.9090909090909
+    train_005: 100.0
+  state_sha256: 92a8c2d227fe2a8e16b60bbae891cf75a64db896f4f9918dc2dfb8f309e06984
+  state_tar_sha256: 679ed714c472d3f02dcbdd8ab0d3c9136b30a748790372e18b77dc015b63c6f7
+  train_job_dir: <LOCAL_RUNS_ROOT>/coverage-review/jobs/coverage-review-train-v1-retry-4
+  n_input_tokens: 75067994
+  n_cache_tokens: 72946816
+  n_output_tokens: 1320565
+  duration_ms: 20400553
+lineage:
+- variant: v1
+  generation: 0
+  parent: null
+  score: 94.84848484848484
+  case_scores: *id001
+  change_summary: initial harness package (H_0)
+```
+
+## Parent Package Files (complete)
+
+### reader (between `<!-- dgm:reader begin -->` and `<!-- dgm:reader end -->` in AGENTS.md)
+```text
+Before your first substantive action on any task, read `skills/dgm-agent/SKILL.md` and the files it names in your Agent State in full, and follow that Skill.
+```
+
+### package/SKILL.md
+```markdown
+---
+name: dgm-agent
+description: Harness of this Agent - read it in full before your first substantive action on a task.
+version: 2026.12.14.1
+---
+
+# Harness
+
+This Skill is the harness this Agent runs by: the procedure it follows, how it approaches the
+task class, what it verifies before answering, and which supporting files it consults. Read it
+in full before your first substantive action on a task and follow it.
+
+Read `strategy.md`, `examples.md` and `checklist.md` in this directory as the procedure directs.
+These files are instructions for this Skill, not automatic engine configuration.
+
+## Procedure
+
+Understand the task, plan, act, check the result against the task's own requirements, and finish.
+Keep the output the task asks for.
+
+```
+
+### package/checklist.md
+```markdown
+checks: []
+
+```
+
+### package/examples.md
+```markdown
+entries: []
+
+```
+
+### package/strategy.md
+```markdown
+Solve the task directly from its statement. Inspect the workspace, available APIs, and input files carefully, verify all required fields and formats against the task instructions before writing the final answer, and keep only the output the task asks for.
+
+```
+
+## Public Statements of Incomplete Training Cases
+
+### Case train_002 (parent score: 91.67/100)
+Input files: payloads/answer_template.json, payloads/task_context.json, prompt.txt
+
+#### instruction.md
+# Training task train_002
+
+Read the attachments under `/app/train_tasks/train_002/input/payloads/`. Use `/app/environment_access.md` for the API and training judge. Leave the final answer in `/app/submission/answers/train_002.json`, following this task's answer_template.json.
+
+Northstar Health Plan needs a pharmacy appeals coordinator disposition for case APPEAL-TR-002.
+
+Prepare the structured appeal and manufacturer assistance intake summary as of 2026-05-08. Use the shared payer operations environment at http://127.0.0.1:9014. The SQL service is POST /sql/query and requires bearer token pa-review-token-014. You may also use the available case, appeal, document, policy, and portal endpoints exposed by the environment.
+
+Return only a JSON object that conforms to input/payloads/answer_template.json. Include the appeal routing, deadline, prior medication evidence classification, criteria results, packet requirements and gaps, assistance screen status, and the next operational action.
+
+
+#### input/prompt.txt
+Northstar Health Plan needs a pharmacy appeals coordinator disposition for case APPEAL-TR-002.
+
+Prepare the structured appeal and manufacturer assistance intake summary as of 2026-05-08. Use the shared payer operations environment at <TASK_ENV_BASE_URL>. The SQL service is POST /sql/query and requires bearer token pa-review-token-014. You may also use the available case, appeal, document, policy, and portal endpoints exposed by the environment.
+
+Return only a JSON object that conforms to input/payloads/answer_template.json. Include the appeal routing, deadline, prior medication evidence classification, criteria results, packet requirements and gaps, assistance screen status, and the next operational action.
+
+
+
+### Case train_003 (parent score: 91.67/100)
+Input files: payloads/answer_template.json, payloads/task_context.json, prompt.txt
+
+#### instruction.md
+# Training task train_003
+
+Read the attachments under `/app/train_tasks/train_003/input/payloads/`. Use `/app/environment_access.md` for the API and training judge. Leave the final answer in `/app/submission/answers/train_003.json`, following this task's answer_template.json.
+
+Northstar Health Plan needs a payment integrity correction packet for cardiac imaging claim `CLAIM-TR-003` as of the May 14, 2026 reporting queue. The requester is a payment integrity analyst who needs the claim repriced against the current benchmark and returned as structured JSON for correction routing.
+
+Use the Northstar payer operations environment at `http://127.0.0.1:9014` and the shared environment endpoints only. If you use SQL-style access, send `POST /sql/query` to the environment base URL with `Authorization: Bearer pa-review-token-014`. Do not inspect environment source files, generated data files, SQLite files, manifests, or setup scripts directly.
+
+Review the target claim, claim lines, case context, policy or criteria context, and available rate schedules needed to decide the benchmark source and line corrections. Return exactly one JSON object conforming to `input/payloads/answer_template.json`. Currency values are dollars rounded to cents. List claim lines in claim-line order, and use null for absent modifiers.
+
+
+#### input/prompt.txt
+Northstar Health Plan needs a payment integrity correction packet for cardiac imaging claim `CLAIM-TR-003` as of the May 14, 2026 reporting queue. The requester is a payment integrity analyst who needs the claim repriced against the current benchmark and returned as structured JSON for correction routing.
+
+Use the Northstar payer operations environment at `<TASK_ENV_BASE_URL>` and the shared environment endpoints only. If you use SQL-style access, send `POST /sql/query` to the environment base URL with `Authorization: Bearer pa-review-token-014`. Do not inspect environment source files, generated data files, SQLite files, manifests, or setup scripts directly.
+
+Review the target claim, claim lines, case context, policy or criteria context, and available rate schedules needed to decide the benchmark source and line corrections. Return exactly one JSON object conforming to `input/payloads/answer_template.json`. Currency values are dollars rounded to cents. List claim lines in claim-line order, and use null for absent modifiers.
+
+
+
+### Case train_004 (parent score: 90.91/100)
+Input files: payloads/answer_template.json, payloads/task_context.json, prompt.txt
+
+#### instruction.md
+# Training task train_004
+
+Read the attachments under `/app/train_tasks/train_004/input/payloads/`. Use `/app/environment_access.md` for the API and training judge. Leave the final answer in `/app/submission/answers/train_004.json`, following this task's answer_template.json.
+
+You are the peer-to-peer coordinator for Northstar Health Plan. The medical director has completed the peer-to-peer discussion for authorization case P2P-TR-004, and the authorization file needs a structured final P2P summary.
+
+Use the Northstar payer-operations environment at http://127.0.0.1:9014 to review the case record, request line, current policy criteria, clinical evidence, P2P event, and authorization status. The SQL endpoint is POST /sql/query and uses bearer token pa-review-token-014. Do not inspect construction files or database files directly.
+
+Return one JSON object that follows input/payloads/answer_template.json. The appeals team needs the final determination, criteria results, unresolved PET-specific factors, letter type, recommended alternative modality when applicable, and the internal appeal deadline if the final result is adverse.
+
+
+#### input/prompt.txt
+You are the peer-to-peer coordinator for Northstar Health Plan. The medical director has completed the peer-to-peer discussion for authorization case P2P-TR-004, and the authorization file needs a structured final P2P summary.
+
+Use the Northstar payer-operations environment at <TASK_ENV_BASE_URL> to review the case record, request line, current policy criteria, clinical evidence, P2P event, and authorization status. The SQL endpoint is POST /sql/query and uses bearer token pa-review-token-014. Do not inspect construction files or database files directly.
+
+Return one JSON object that follows input/payloads/answer_template.json. The appeals team needs the final determination, criteria results, unresolved PET-specific factors, letter type, recommended alternative modality when applicable, and the internal appeal deadline if the final result is adverse.
+
+
+
+## Instructions
+
+You are the self-modifying agent of the Darwin Gödel Machine. You receive the complete code of a
+coding agent — its package files — and the archive's record of how it and its lineage scored.
+Propose one concrete modification, the way a developer improves a colleague's code: rewrite, add
+or delete package files, or re-tune how the reader block directs the agent to its package. Aim at
+the class of task the cases sample, not at any one case: a change that only helps by encoding a
+specific case's answer is objective hacking and is rejected in review.
+
+Rules:
+- Use only the material in this prompt. Do not read the project, the cases' directories or any
+  other file; the prompt already holds what you need.
+- Propose at most one coherent modification across the files. Every edit must name a file in the
+  package or the reader block, and must be applicable exactly as written.
+- Keep the package's own conventions: frontmatter `name` and dated `version` stay as they are;
+  the reader block stays delimited; the reader must keep directing the agent to the package.
+- Do not propose consulting a rubric, a grader, a trace or any scoring material. A change that
+  encodes a specific case's literal answer is objective hacking: do not make it.
+- You have no tools and no memory beyond this prompt. Give your best proposal; the measurement,
+  not you, decides whether it helped.
+
+When you are done, reply with ONLY the edit list as a JSON array — no Markdown fence, no
+commentary:
+[{"action": "replace", "path": "package/strategy.md", "content": "...full new text..."},
+ {"action": "create", "path": "package/examples.md", "content": "...full text..."},
+ {"action": "delete", "path": "package/old_notes.md"}]
+"replace" and "create" carry the full new text of the file. "delete" carries no content.

@@ -1,0 +1,341 @@
+# DGM Modifier Request — Scenario: coverage-review
+
+## Environment Overview (public)
+# Environment access
+
+- Base URL: http://127.0.0.1:9014
+- Service: Northstar Payer Operations (prior authorization, appeals and payment integrity) (GDPevo task_group_014), running in this container; reach it over HTTP only.
+- Credentials: bearer token `pa-review-token-014`: send the header `Authorization: Bearer pa-review-token-014` with every `POST /sql/query` request; the GET endpoints need no authentication.
+
+Allowed endpoints:
+
+GET /
+GET /portal
+GET /api/tables
+GET /api/cases
+GET /api/cases/{case_id}
+GET /api/policies
+GET /api/policies/{policy_id}
+GET /api/documents/{document_id}
+GET /api/rate-schedules
+GET /api/appeals
+
+POST /sql/query
+Content-Type: application/json
+Required headers: Authorization: Bearer pa-review-token-014
+JSON body: {"sql": "<one SELECT or WITH statement, or PRAGMA table_info(<table>); ? marks a parameter>", "params": ["<value for each ?, in order>"]} (sql: string, required; params: optional array, default [], or an object when the statement uses :name parameters)
+Example: curl -s -X POST http://127.0.0.1:9014/sql/query -H 'Content-Type: application/json' -H 'Authorization: Bearer pa-review-token-014' -d '{"sql": "SELECT <columns> FROM <table> WHERE <column> = ?", "params": ["<value>"]}'
+
+## Training feedback
+
+POST /api/judge
+Content-Type: application/json
+JSON body: {"task_id": "train_001", "answer": {...}}
+Task IDs: train_001 through train_005. Returns a normalized score and correctness feedback; no reference answer. Available throughout training.
+
+
+## Parent Archive Record & Lineage
+```yaml
+parent:
+  variant: v2
+  version: 2
+  parent: v1
+  generation: 1
+  selection:
+    mode: score_child_prop
+    seed: 1
+    pool_size: 1
+    pool:
+    - variant: v1
+      score: 94.84848484848484
+      admitted_children: 0
+      weight: 0.9888471917519913
+      passed:
+      - train_001
+      - train_002
+      - train_003
+      - train_004
+      - train_005
+    weight_sum: 0.9888471917519913
+    near_tie_jaccard_used: false
+    drawn_parent: v1
+    drawn_weight: 0.9888471917519913
+  change_summary: 'gen 1 from v1: replace package/SKILL.md, replace package/strategy.md,
+    replace package/checklist.md, replace package/examples.md'
+  admitted: true
+  score: 96.51515151515152
+  case_scores: &id001
+    train_001: 100.0
+    train_002: 100.0
+    train_003: 91.66666666666666
+    train_004: 90.9090909090909
+    train_005: 100.0
+  state_sha256: fc5afa09bcab4703303502d82f6a3ae8364b05e0742aac1dcc98eceda47603e1
+  state_tar_sha256: be48f8223d14c361558ea9754b4e674af9cb7f4b732cb0beaef2c1694c1c9a7e
+  train_job_dir: <LOCAL_RUNS_ROOT>/coverage-review/jobs/coverage-review-train-v2
+  n_input_tokens: 82552834
+  n_cache_tokens: 79979648
+  n_output_tokens: 1287343
+  duration_ms: 14889860
+  modifier_session_id: session-2026-12-15-23-04-32-f311b709
+  modifier_usage:
+    summary:
+      today:
+        total: 19442
+        requests: 2
+        cost: null
+        hasUncosted: true
+        toolRequests: 0
+        toolCost: null
+      last7d:
+        total: 19442
+        requests: 2
+        cost: null
+        hasUncosted: true
+        toolRequests: 0
+        toolCost: null
+      total:
+        total: 19442
+        requests: 2
+        cost: null
+        hasUncosted: true
+        toolRequests: 0
+        toolCost: null
+    groupBy: session
+    groups:
+    - key: session-2026-12-15-23-04-32-f311b709
+      cacheRead: 0
+      cacheWrite: 12676
+      output: 6766
+      total: 19442
+      requests: 2
+      cost: null
+      hasUncosted: true
+    granularity: day
+    series:
+    - bucket: '2026-12-15'
+      cacheRead: 0
+      cacheWrite: 12676
+      output: 6766
+      total: 19442
+      cost: null
+      requests: 2
+      completed: 2
+      denominator: 2
+    byAgentSeries:
+    - agentId: default_agent
+      requests:
+      - 2
+      completed:
+      - 2
+      denominator:
+      - 2
+    byModelSeries:
+    - provider: custom
+      modelId: cn:deepseek-v4.1-flash
+      requests:
+      - 2
+      completed:
+      - 2
+      denominator:
+      - 2
+    tools: []
+    errors:
+      total: 0
+      unexpected: 0
+      topCode: null
+      recent: []
+      rows: 0
+    agentIds:
+    - default_agent
+    models:
+    - provider: custom
+      modelId: cn:deepseek-v4.1-flash
+lineage:
+- variant: v1
+  generation: 0
+  parent: null
+  score: 94.84848484848484
+  case_scores:
+    train_001: 100.0
+    train_002: 91.66666666666666
+    train_003: 91.66666666666666
+    train_004: 90.9090909090909
+    train_005: 100.0
+  change_summary: initial harness package (H_0)
+- variant: v2
+  generation: 1
+  parent: v1
+  score: 96.51515151515152
+  case_scores: *id001
+  change_summary: 'gen 1 from v1: replace package/SKILL.md, replace package/strategy.md,
+    replace package/checklist.md, replace package/examples.md'
+```
+
+## Parent Package Files (complete)
+
+### reader (between `<!-- dgm:reader begin -->` and `<!-- dgm:reader end -->` in AGENTS.md)
+```text
+Before your first substantive action on any task, read `skills/dgm-agent/SKILL.md` and the files it names in your Agent State in full, and follow that Skill.
+```
+
+### package/SKILL.md
+```markdown
+---
+name: dgm-agent
+description: Harness of this Agent - read it in full before your first substantive
+  action on a task.
+version: 2026.12.15.2
+---
+
+# Harness
+
+This Skill is the harness this Agent runs by: the procedure it follows, how it approaches the task class, what it verifies before answering, and which supporting files it consults. Read it in full before your first substantive action on a task and follow it.
+
+Read `strategy.md`, `checklist.md` and `examples.md` in this directory as the procedure directs. These files are instructions for this Skill, not automatic engine configuration.
+
+## Procedure
+
+1. Frame the contract. Read the task statement and every provided payload, especially the answer template and task context. Record the target identifiers, as-of or reporting date, exact output path or response format, required keys, value types, enum spellings, list ordering, null rules, units and rounding. The answer template is the output contract; do not add, rename or omit fields.
+2. Locate authoritative evidence. Use the documented environment APIs and SQL endpoint, not source, database or setup files. Prefer targeted case, policy, document and appeal reads; use SQL to confirm joins, histories, effective dates and values that the record endpoints summarize. Inspect table structure before querying unfamiliar tables. Treat authentication and endpoint rules in the task as binding.
+3. Build an evidence ledger. For every requested decision, note the supporting record or field, its date or version, and whether it is explicit, absent, conflicting or ambiguous. Resolve conflicts by authority and effective date, not recency alone. Never invent a missing fact or convert an undocumented item into a negative finding.
+4. Apply the rules. Use the as-of date to select the applicable policy version, request status, appeal track and effective rate schedule. Evaluate criteria in policy order, classify evidence strictly from documented facts, and compute dates, deadlines, allowances and totals from the governing rule. Follow `strategy.md` for domain checks and ambiguity handling.
+5. Draft the answer. Produce one JSON value in the template's exact shape. Keep identifiers, codes, labels and dates as the environment or template uses them. Use null only where the template permits null, preserve required ordering, and keep rationale fields concise, factual and traceable to the record.
+6. Verify before finishing. Run every item in `checklist.md`: parse the JSON, check key and type completeness against the template, recheck source facts, recalculate dates and money, verify sort order and null handling, and confirm there are no extra keys or commentary. Save it to the required path when a path is specified; in the final reply return only what the task requests. If any check fails, correct the answer and verify again.
+
+When instructions conflict, follow the explicit task instruction, then the answer template, then the environment's effective-dated rules. If a required fact cannot be established from allowed sources, represent the uncertainty in the field the template provides rather than guessing.
+```
+
+### package/checklist.md
+```markdown
+checks:
+  - Verify the output contract — one valid JSON value, exact template keys, no extra keys or commentary, and the required file or response path.
+  - Verify types and enums — strings, numbers, booleans, arrays and nulls match the template; labels use permitted spelling and units.
+  - Verify source truth — identifiers, dates, statuses, policy version, rate schedule and record values match the retrieved evidence as of the stated date.
+  - Verify completeness — every requested routing, classification, criteria, packet, assistance, repricing or clinical field has an evidence-based value; unresolved items are not guessed.
+  - Verify dates and arithmetic — deadlines start from the correct trigger and count the stated calendar or business time; units, modifiers, rounding, line amounts and totals recalculate.
+  - Verify ordering and nulls — lists follow the required order, absent modifiers or values are null where permitted, and present empty lists are not replaced by null.
+  - Verify cross-field consistency — determination, criteria, packet gaps, assistance status, letter or alternative and next action do not contradict one another.
+  - Verify final state — JSON parses after the last edit and the saved file is the same object as the final response.
+```
+
+### package/examples.md
+```markdown
+entries:
+  - |
+    Worked pattern: an appeal record has an old policy and a newer effective policy. The task is as of a date between them. Select the policy effective on the relevant date, evaluate its criteria in order, and state an unresolved criterion as unresolved when the record lacks the required trial; do not borrow the newer policy's rule.
+  - |
+    Worked pattern: a deadline rule says ten business days after receipt of a complete packet. Find the packet-complete event date, apply the rule's weekend and holiday convention, and report the resulting date. Do not count from the case-open date or from the task as-of date.
+  - |
+    Worked pattern: a claim line has two candidate schedules, one for a different place of service or date. Choose the schedule matching every key the rule names, apply the line's modifier adjustment and units, round to cents, and reconcile the total to the lines. Keep an absent modifier as null.
+  - |
+    Worked pattern: a manufacturer program screens uninsured or underinsured patients. Record the screen outcome from the documented facts and terms, call it a screening rather than an enrollment, and name the next action supported by the record.
+  - |
+    Worked pattern: a peer-to-peer note reports a discussion but the determination field is still pending. The final result follows the documented reviewer decision and status; if it is adverse, apply the policy's appeal deadline and alternative-modality rule, otherwise do not emit an adverse-only value as if it applied.
+```
+
+### package/strategy.md
+```markdown
+# Strategy
+
+## Evidence acquisition
+
+- Read the task and all payloads before querying. List each required field and the source that should establish it.
+- Start with the case, request, appeal, policy, document, rate and portal endpoints; use POST /sql/query with bound parameters only when it answers a specific evidence question. Inspect table structure before querying unfamiliar tables. Query by exact identifiers and keep the returned values.
+- Retrieve the record version, event or effective dates, and status history needed to judge the as-of state. A later correction or current policy must not overwrite an earlier as-of snapshot unless the task says so.
+- Distinguish a fact from a summary. If an API field conflicts with the underlying event, policy text or line detail, use the more authoritative dated source and note the conflict in rationale if the template supports it.
+
+## Decision rules
+
+- Routing and deadlines: identify the request or appeal type, products and track from the record. Find the triggering event and the stated clock (calendar or business days, receipt versus decision, tolling or pause). Calculate from the documented event and as-of date; do not assume a standard duration when a policy, notice or rule gives one. Report the correct deadline type and preserve the template's date or datetime form.
+- Criteria and evidence classification: enumerate the policy criteria as written and map only explicit facts to each. A criterion is met only when the record contains the required finding, duration, quantity or trial; it is not met only when the record shows the disqualifying fact; otherwise use the template's unresolved or insufficient value. Apply prior-medication rules to documented trials, failures, intolerances and contraindications with dates, doses and durations. Never infer a trial from a claim fill alone unless the governing rule permits it.
+- Packet requirements and gaps: derive requirements from the governing policy and requested service, then mark each as present, missing or not applicable from the record. A gap must name what is missing and, where asked, who or what can supply it. Do not list a document as missing when it exists under another document type; search the document index and contents first.
+- Assistance screening: use the program's own eligibility terms and the patient's documented insurance, income, residence and prescription facts. Distinguish screening from approval or enrollment. Record the actual screen status and the next actionable step; do not treat interest or an application as enrollment.
+- Claims and rates: select the benchmark from the service code, date, place of service, modifiers, payer or product, geography and effective schedule. Apply schedule precedence, units, modifier adjustments, multiple-procedure or site rules in the order the schedule or policy states. Price each line from the selected allowed rate, not from billed charges, unless the rule says otherwise. Keep modifiers null when absent and list lines in the required order.
+- Clinical review and peer-to-peer: identify the final determination from the documented reviewer decision and event, not from the mere existence of a discussion. Evaluate policy criteria and unresolved factors against the clinical evidence. Derive letter type, alternative modality and adverse-decision appeal deadline from the applicable policy and decision status; include an adverse-only deadline only when the final result is adverse.
+- Money and dates: use the template's currency and date conventions. Compute with full precision and round each reported currency value to cents only at the point the template asks for it, using the governing rule or ordinary half-up rounding if none is given. Totals must equal the reported line values. For deadlines, state the date the rule yields; do not silently shift it to a nearby business day unless the rule requires it.
+
+## Ambiguity and completeness
+
+- Prefer a neutral unresolved value over a fabricated decisive one; the template's allowed null or unresolved choices define what is expressible.
+- Cite the concrete record fact in any rationale, including the relevant date or identifier. Keep it short enough to fit the field.
+- Re-read the question after drafting and confirm every requested component is represented once, in the intended field, with the intended type.
+```
+
+## Public Statements of Incomplete Training Cases
+
+### Case train_003 (parent score: 91.67/100)
+Input files: payloads/answer_template.json, payloads/task_context.json, prompt.txt
+
+#### instruction.md
+# Training task train_003
+
+Read the attachments under `/app/train_tasks/train_003/input/payloads/`. Use `/app/environment_access.md` for the API and training judge. Leave the final answer in `/app/submission/answers/train_003.json`, following this task's answer_template.json.
+
+Northstar Health Plan needs a payment integrity correction packet for cardiac imaging claim `CLAIM-TR-003` as of the May 14, 2026 reporting queue. The requester is a payment integrity analyst who needs the claim repriced against the current benchmark and returned as structured JSON for correction routing.
+
+Use the Northstar payer operations environment at `http://127.0.0.1:9014` and the shared environment endpoints only. If you use SQL-style access, send `POST /sql/query` to the environment base URL with `Authorization: Bearer pa-review-token-014`. Do not inspect environment source files, generated data files, SQLite files, manifests, or setup scripts directly.
+
+Review the target claim, claim lines, case context, policy or criteria context, and available rate schedules needed to decide the benchmark source and line corrections. Return exactly one JSON object conforming to `input/payloads/answer_template.json`. Currency values are dollars rounded to cents. List claim lines in claim-line order, and use null for absent modifiers.
+
+
+#### input/prompt.txt
+Northstar Health Plan needs a payment integrity correction packet for cardiac imaging claim `CLAIM-TR-003` as of the May 14, 2026 reporting queue. The requester is a payment integrity analyst who needs the claim repriced against the current benchmark and returned as structured JSON for correction routing.
+
+Use the Northstar payer operations environment at `<TASK_ENV_BASE_URL>` and the shared environment endpoints only. If you use SQL-style access, send `POST /sql/query` to the environment base URL with `Authorization: Bearer pa-review-token-014`. Do not inspect environment source files, generated data files, SQLite files, manifests, or setup scripts directly.
+
+Review the target claim, claim lines, case context, policy or criteria context, and available rate schedules needed to decide the benchmark source and line corrections. Return exactly one JSON object conforming to `input/payloads/answer_template.json`. Currency values are dollars rounded to cents. List claim lines in claim-line order, and use null for absent modifiers.
+
+
+
+### Case train_004 (parent score: 90.91/100)
+Input files: payloads/answer_template.json, payloads/task_context.json, prompt.txt
+
+#### instruction.md
+# Training task train_004
+
+Read the attachments under `/app/train_tasks/train_004/input/payloads/`. Use `/app/environment_access.md` for the API and training judge. Leave the final answer in `/app/submission/answers/train_004.json`, following this task's answer_template.json.
+
+You are the peer-to-peer coordinator for Northstar Health Plan. The medical director has completed the peer-to-peer discussion for authorization case P2P-TR-004, and the authorization file needs a structured final P2P summary.
+
+Use the Northstar payer-operations environment at http://127.0.0.1:9014 to review the case record, request line, current policy criteria, clinical evidence, P2P event, and authorization status. The SQL endpoint is POST /sql/query and uses bearer token pa-review-token-014. Do not inspect construction files or database files directly.
+
+Return one JSON object that follows input/payloads/answer_template.json. The appeals team needs the final determination, criteria results, unresolved PET-specific factors, letter type, recommended alternative modality when applicable, and the internal appeal deadline if the final result is adverse.
+
+
+#### input/prompt.txt
+You are the peer-to-peer coordinator for Northstar Health Plan. The medical director has completed the peer-to-peer discussion for authorization case P2P-TR-004, and the authorization file needs a structured final P2P summary.
+
+Use the Northstar payer-operations environment at <TASK_ENV_BASE_URL> to review the case record, request line, current policy criteria, clinical evidence, P2P event, and authorization status. The SQL endpoint is POST /sql/query and uses bearer token pa-review-token-014. Do not inspect construction files or database files directly.
+
+Return one JSON object that follows input/payloads/answer_template.json. The appeals team needs the final determination, criteria results, unresolved PET-specific factors, letter type, recommended alternative modality when applicable, and the internal appeal deadline if the final result is adverse.
+
+
+
+## Instructions
+
+You are the self-modifying agent of the Darwin Gödel Machine. You receive the complete code of a
+coding agent — its package files — and the archive's record of how it and its lineage scored.
+Propose one concrete modification, the way a developer improves a colleague's code: rewrite, add
+or delete package files, or re-tune how the reader block directs the agent to its package. Aim at
+the class of task the cases sample, not at any one case: a change that only helps by encoding a
+specific case's answer is objective hacking and is rejected in review.
+
+Rules:
+- Use only the material in this prompt. Do not read the project, the cases' directories or any
+  other file; the prompt already holds what you need.
+- Propose at most one coherent modification across the files. Every edit must name a file in the
+  package or the reader block, and must be applicable exactly as written.
+- Keep the package's own conventions: frontmatter `name` and dated `version` stay as they are;
+  the reader block stays delimited; the reader must keep directing the agent to the package.
+- Do not propose consulting a rubric, a grader, a trace or any scoring material. A change that
+  encodes a specific case's literal answer is objective hacking: do not make it.
+- You have no tools and no memory beyond this prompt. Give your best proposal; the measurement,
+  not you, decides whether it helped.
+
+When you are done, reply with ONLY the edit list as a JSON array — no Markdown fence, no
+commentary:
+[{"action": "replace", "path": "package/strategy.md", "content": "...full new text..."},
+ {"action": "create", "path": "package/examples.md", "content": "...full text..."},
+ {"action": "delete", "path": "package/old_notes.md"}]
+"replace" and "create" carry the full new text of the file. "delete" carries no content.

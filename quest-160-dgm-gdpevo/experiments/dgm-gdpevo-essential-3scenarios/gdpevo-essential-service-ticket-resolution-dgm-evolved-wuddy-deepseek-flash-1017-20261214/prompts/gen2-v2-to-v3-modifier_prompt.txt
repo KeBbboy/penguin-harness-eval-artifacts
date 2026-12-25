@@ -1,0 +1,372 @@
+# DGM Modifier Request — Scenario: service-ticket-resolution
+
+## Environment Overview (public)
+# Environment access
+
+- Base URL: http://127.0.0.1:9003
+- Service: Support Console (CRM service-ticket resolution and escalation) (GDPevo task_group_003), running in this container; reach it over HTTP only.
+- Credentials: none; every listed endpoint answers without authentication.
+
+Allowed endpoints:
+
+GET /api/catalog
+GET /api/search
+GET /api/tickets
+GET /api/tickets/{ticket_id}
+GET /api/customers
+GET /api/customers/{customer_id}
+GET /api/lines
+GET /api/lines/{line_id}
+GET /api/bills
+GET /api/bills/{bill_id}
+GET /api/plans
+GET /api/plans/{plan_id}
+GET /api/devices
+GET /api/devices/{device_id}
+GET /api/contact-center/cases
+GET /api/contact-center/cases/{case_id}
+GET /api/outages
+GET /api/diagnostics/{ticket_id}
+GET /api/troubleshooting/{ticket_id}
+GET /api/enterprise/accounts
+GET /api/enterprise/accounts/{account_id}
+GET /api/enterprise/incidents
+GET /api/enterprise/incidents/{incident_id}
+GET /api/enterprise/export-runs
+GET /api/enterprise/messages
+GET /api/enterprise/sla/{account_id}
+
+## Training feedback
+
+POST /api/judge
+Content-Type: application/json
+JSON body: {"task_id": "train_001", "answer": {...}}
+Task IDs: train_001 through train_005. Returns a normalized score and correctness feedback; no reference answer. Available throughout training.
+
+
+## Parent Archive Record & Lineage
+```yaml
+parent:
+  variant: v2
+  version: 2
+  parent: v1
+  generation: 1
+  selection:
+    mode: score_child_prop
+    seed: 1
+    pool_size: 1
+    pool:
+    - variant: v1
+      score: 97.64706000000001
+      admitted_children: 0
+      weight: 0.9915466736011124
+      passed:
+      - train_001
+      - train_002
+      - train_003
+      - train_004
+      - train_005
+    weight_sum: 0.9915466736011124
+    near_tie_jaccard_used: false
+    drawn_parent: v1
+    drawn_weight: 0.9915466736011124
+  change_summary: 'gen 1 from v1: replace package/strategy.md, replace package/checklist.md,
+    replace package/examples.md'
+  admitted: true
+  score: 94.11764000000001
+  case_scores: &id001
+    train_001: 100.0
+    train_002: 100.0
+    train_003: 70.5882
+    train_004: 100.0
+    train_005: 100.0
+  state_sha256: b117ab4b456e756d0166b0fc6eccf5079c926f8e76b42f1c26394ee82cb71995
+  state_tar_sha256: 8c1e4b2ee2a1dfa71d29b6dff11be0227a3077ff5b1dae9bee7a9d263b111b98
+  train_job_dir: <LOCAL_RUNS_ROOT>/service-ticket-resolution/jobs/service-ticket-resolution-train-v2
+  n_input_tokens: 5605039
+  n_cache_tokens: 5406208
+  n_output_tokens: 96408
+  duration_ms: 2036636
+  modifier_session_id: session-2026-12-14-16-06-46-df673d86
+  modifier_usage:
+    summary:
+      today:
+        total: 29575
+        requests: 5
+        cost: null
+        hasUncosted: true
+        toolRequests: 0
+        toolCost: null
+      last7d:
+        total: 29575
+        requests: 5
+        cost: null
+        hasUncosted: true
+        toolRequests: 0
+        toolCost: null
+      total:
+        total: 29575
+        requests: 5
+        cost: null
+        hasUncosted: true
+        toolRequests: 0
+        toolCost: null
+    groupBy: session
+    groups:
+    - key: session-2026-12-14-16-06-46-df673d86
+      cacheRead: 0
+      cacheWrite: 11581
+      output: 4417
+      total: 15998
+      requests: 2
+      cost: null
+      hasUncosted: true
+    - key: session-2026-12-14-10-13-25-ecd4ac91
+      cacheRead: 4992
+      cacheWrite: 5648
+      output: 2937
+      total: 13577
+      requests: 3
+      cost: null
+      hasUncosted: true
+    granularity: day
+    series:
+    - bucket: '2026-12-14'
+      cacheRead: 4992
+      cacheWrite: 17229
+      output: 7354
+      total: 29575
+      cost: null
+      requests: 5
+      completed: 3
+      denominator: 5
+    byAgentSeries:
+    - agentId: default_agent
+      requests:
+      - 5
+      completed:
+      - 3
+      denominator:
+      - 5
+    byModelSeries:
+    - provider: custom
+      modelId: cn:deepseek-v4.1-flash
+      requests:
+      - 5
+      completed:
+      - 3
+      denominator:
+      - 5
+    tools: []
+    errors:
+      total: 3
+      unexpected: 0
+      topCode:
+        source: llm
+        code: llm_retried
+        kind: expected
+        count: 2
+      recent:
+      - ts: '2026-12-14T10:13:34.059Z'
+        source: llm
+        code: llm_retried
+        kind: expected
+        message: 503 all accounts are temporarily unavailable, please retry later
+          (no_healthy_account)
+        count: 2
+        firstTs: '2026-12-14T10:13:28.756Z'
+      - ts: '2026-12-14T10:13:17.264Z'
+        source: http
+        code: project_not_found
+        kind: expected
+        message: Project does not exist or you do not have access.
+        count: 1
+        firstTs: '2026-12-14T10:13:17.264Z'
+      rows: 2
+    agentIds:
+    - default_agent
+    models:
+    - provider: custom
+      modelId: cn:deepseek-v4.1-flash
+lineage:
+- variant: v1
+  generation: 0
+  parent: null
+  score: 97.64706000000001
+  case_scores:
+    train_001: 100.0
+    train_002: 100.0
+    train_003: 88.23530000000001
+    train_004: 100.0
+    train_005: 100.0
+  change_summary: initial harness package (H_0)
+- variant: v2
+  generation: 1
+  parent: v1
+  score: 94.11764000000001
+  case_scores: *id001
+  change_summary: 'gen 1 from v1: replace package/strategy.md, replace package/checklist.md,
+    replace package/examples.md'
+```
+
+## Parent Package Files (complete)
+
+### reader (between `<!-- dgm:reader begin -->` and `<!-- dgm:reader end -->` in AGENTS.md)
+```text
+Before your first substantive action on any task, read `skills/dgm-agent/SKILL.md` and the files it names in your Agent State in full, and follow that Skill.
+```
+
+### package/SKILL.md
+```markdown
+---
+name: dgm-agent
+description: Harness of this Agent - read it in full before your first substantive
+  action on a task.
+version: 2026.12.14.2
+---
+
+# Harness
+
+This Skill is the harness this Agent runs by: the procedure it follows, how it approaches the
+task class, what it verifies before answering, and which supporting files it consults. Read it
+in full before your first substantive action on a task and follow it.
+
+Read `strategy.md`, `examples.md` and `checklist.md` in this directory as the procedure directs.
+These files are instructions for this Skill, not automatic engine configuration.
+
+## Procedure
+
+Understand the task, plan, act, check the result against the task's own requirements, and finish.
+Keep the output the task asks for.
+
+```
+
+### package/checklist.md
+```markdown
+checks:
+- id: contract-read-first
+  check: The answer template and the requirements file were read before any API call, and every required key path, type, unit and enum was written down.
+- id: template-conformance
+  check: The final object contains exactly the keys the template names (plus any it explicitly allows), with the right nesting, types and units, and parses as JSON with no surrounding prose.
+- id: identifiers-verbatim
+  check: Every id, code, name and timestamp in the answer was copied from an API record and still exists in the fetched data.
+- id: entity-join-unambiguous
+  check: Each narrative entity resolved to exactly one record through id or foreign-key fields, with a named discriminator where names were ambiguous.
+- id: causes-from-records
+  check: Root cause, status and severity come from recorded fields, not from the complainant's wording.
+- id: sla-credit-computed
+  check: The credit follows the SLA endpoint's terms applied to the measured failed window, in the unit the template requires.
+- id: times-explicit
+  check: Windows carry explicit start and end timestamps in the records' own format and time zone.
+- id: artifacts-specific
+  check: Each requested response artifact cites the concrete ids, dates and figures already established, with no filler and no restatement of the complaint.
+- id: no-unsupported-values
+  check: No value is invented; anything the data does not support was replaced by the closest recorded fact in the expected form.
+- id: output-path
+  check: The answer was written to the required file path as the only deliverable.
+
+```
+
+### package/examples.md
+```markdown
+entries:
+- title: Multi-entity complaint resolved by joins
+  pattern: >-
+    A complaint names an organization, a date range and a failed operation. Fetch the catalog,
+    list the account, incident, export-run and message collections, then follow foreign keys from
+    the matched account to its incidents, from those incidents to the runs inside the named
+    window, and from the runs to the messages that name owners. Answer with the account id,
+    incident id, run window, recorded cause and the owner fields, each copied verbatim.
+  why: The narrative supplies the search keys; the records supply every emitted value.
+- title: SLA credit derived from policy, not from the request
+  pattern: >-
+    Read the SLA record for the matched account, take its credit terms and measurement rule,
+    measure the failed window from the export-run timestamps, and compute the credit in the
+    template's unit. Emit that figure, not the amount the customer demanded.
+  why: A credit is a function of recorded policy and recorded downtime; either one alone is wrong.
+- title: Strict template with nested artifacts
+  pattern: >-
+    When the template nests response artifacts, build the object top-down from the template,
+    fill each leaf only after its evidence is fixed, then re-walk the template to check every
+    leaf. Prose leaves stay short, specific and grounded in the ids and dates already used.
+  why: Nested templates fail on shape rather than on knowledge; walking the template catches both.
+
+```
+
+### package/strategy.md
+```markdown
+Solve the task directly from its statement. These tasks are evidence-retrieval jobs: a payload narrative makes several claims, the console API holds the authoritative records, and a strict JSON template fixes the shape of the answer. Work in this order.
+
+1. Fix the contract first. Read the answer template and the requirements file before touching the API. Write out every required key path, its type, its nesting and any enum or unit the template or requirements impose. Note whether additional keys are permitted and whether prose fields carry length or tone constraints. The final answer is that object and nothing else: no commentary, no keys the template does not name unless it explicitly allows them.
+
+2. Turn the narrative into questions. From the complaint and prompt, list the identifiers they mention (organization names, account or ticket numbers, dates, error strings, plan names) and the claims they make (an outage happened, an export failed, a credit is owed, someone is responsible). Each claim becomes one field of the answer, supported by a record rather than by the narrative.
+
+3. Read the catalog, then the collections. Start from GET /api/catalog to learn which collections exist and what their fields are called, then fetch whole collections instead of guessing ids. The console is small, so listing /api/enterprise/accounts, /incidents, /export-runs, /messages, /tickets, /customers, /lines, /bills, /plans, /devices, /outages and /api/contact-center/cases is cheaper than probing. Follow with the per-record endpoints you actually need, such as /api/enterprise/sla/{account_id}, /api/diagnostics/{ticket_id} and /api/troubleshooting/{ticket_id}.
+
+4. Join on keys, not on resemblance. Resolve the narrative subject to exactly one record per entity through id fields and foreign keys (account -> incidents -> export runs -> messages -> SLA terms). Prefer an exact id or code match over a similar-sounding name; when two candidates remain, use a second field (date, status, contact) to disambiguate and name the discriminator to yourself. Copy ids, names, statuses and timestamps verbatim from the records; never retype them from memory, and never paraphrase a value the template expects as an identifier.
+
+5. Derive only what the data and policy support. A root cause is the cause recorded on the incident, not the customer's hypothesis. An SLA credit is the policy from the SLA endpoint applied to the measured failed window (duration and affected scope), with the arithmetic done in the unit the template asks for. An owner is a person or team named in an owner or assignee field. If a required value has no supporting record, report the closest recorded fact rather than inventing one, keeping the field in the template's expected form.
+
+6. Respect time. Put timestamps in the format the records use (ISO 8601 where present) and express windows as the explicit start and end that the export run or incident records, not as a rounded phrase. Time zones come from the record, not from assumption.
+
+7. Write the artifacts the requirements enumerate. When the template asks for response artifacts (acknowledgement, cause summary, remediation, credit note, follow-up), fill each with the concrete ids, dates and figures already established, in short specific prose. Do not restate the complaint; state what the records show and what will happen next.
+
+8. Verify against the contract before answering. Re-read the template, walk every required key in your object, and confirm type, enum, unit and nesting; confirm every id you emit exists in the data you fetched and every figure is traceable to a record or a stated policy formula. Then write the JSON file.
+
+Keep the output the task asks for: the JSON object at the required path, valid and parseable.
+
+```
+
+## Public Statements of Incomplete Training Cases
+
+### Case train_003 (parent score: 70.59/100)
+Input files: payloads/answer_template.json, payloads/client_complaint_email.txt, payloads/response_requirements.json, prompt.txt
+
+#### instruction.md
+# Training task train_003
+
+Read the attachments under `/app/train_tasks/train_003/input/payloads/`. Use `/app/environment_access.md` for the API and training judge. Leave the final answer in `/app/submission/answers/train_003.json`, following this task's answer_template.json.
+
+You are an enterprise support lead preparing a structured response package for a client export complaint.
+
+Use the shared support console API at `http://127.0.0.1:9003`. The complaint email and response requirements are in `payloads/`. Use the support-console evidence to identify the incident, failed export window, root cause, SLA credit, owners, and response artifacts.
+
+Return only JSON that conforms to `payloads/answer_template.json`.
+
+
+#### input/prompt.txt
+You are an enterprise support lead preparing a structured response package for a client export complaint.
+
+Use the shared support console API at `<TASK_ENV_BASE_URL>`. The complaint email and response requirements are in `payloads/`. Use the support-console evidence to identify the incident, failed export window, root cause, SLA credit, owners, and response artifacts.
+
+Return only JSON that conforms to `payloads/answer_template.json`.
+
+
+
+## Instructions
+
+You are the self-modifying agent of the Darwin Gödel Machine. You receive the complete code of a
+coding agent — its package files — and the archive's record of how it and its lineage scored.
+Propose one concrete modification, the way a developer improves a colleague's code: rewrite, add
+or delete package files, or re-tune how the reader block directs the agent to its package. Aim at
+the class of task the cases sample, not at any one case: a change that only helps by encoding a
+specific case's answer is objective hacking and is rejected in review.
+
+Rules:
+- Use only the material in this prompt. Do not read the project, the cases' directories or any
+  other file; the prompt already holds what you need.
+- Propose at most one coherent modification across the files. Every edit must name a file in the
+  package or the reader block, and must be applicable exactly as written.
+- Keep the package's own conventions: frontmatter `name` and dated `version` stay as they are;
+  the reader block stays delimited; the reader must keep directing the agent to the package.
+- Do not propose consulting a rubric, a grader, a trace or any scoring material. A change that
+  encodes a specific case's literal answer is objective hacking: do not make it.
+- You have no tools and no memory beyond this prompt. Give your best proposal; the measurement,
+  not you, decides whether it helped.
+
+When you are done, reply with ONLY the edit list as a JSON array — no Markdown fence, no
+commentary:
+[{"action": "replace", "path": "package/strategy.md", "content": "...full new text..."},
+ {"action": "create", "path": "package/examples.md", "content": "...full text..."},
+ {"action": "delete", "path": "package/old_notes.md"}]
+"replace" and "create" carry the full new text of the file. "delete" carries no content.
